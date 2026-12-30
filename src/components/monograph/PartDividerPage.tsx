@@ -11,14 +11,13 @@ export const PartDividerPage: React.FC<PartDividerPageProps> = ({
   code,
   title,
   subtitle,
-  targetPages,
 }) => {
   return (
     <section className="monograph-sheet monograph-page-break flex flex-col justify-between">
       <div className="flex items-center justify-between border-b border-[#1A1918] pb-3">
         <span className="meta-label text-xs text-[#8B2626]">{code}</span>
         <span className="meta-label text-[10px] text-[#4A4742]">
-          NGÂN SÁCH: {targetPages} TRANG A4
+          CHUYÊN KHẢO TƯ LIỆU T07
         </span>
       </div>
 

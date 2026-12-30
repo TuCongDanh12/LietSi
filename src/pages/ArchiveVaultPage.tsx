@@ -88,7 +88,7 @@ export const ArchiveVaultPage: React.FC = () => {
             className="inline-flex items-center gap-1.5 px-3 py-1 border border-[var(--ink-primary)] ui-label text-xs uppercase tracking-wider hover:bg-[var(--ink-primary)] hover:text-[var(--bg-paper)] transition-colors cursor-pointer"
           >
             <BookOpen size={13} strokeWidth={1.25} />
-            <span>Bản sách in A4 (200t)</span>
+            <span>Bản sách in A4</span>
           </button>
         </div>
       </header>
@@ -103,10 +103,10 @@ export const ArchiveVaultPage: React.FC = () => {
       />
 
       <main className="editorial-container py-12 space-y-16">
-        {/* Tổng quan ngân sách 200 trang */}
+        {/* Tổng quan cấu trúc chuyên khảo */}
         <section className="border border-[var(--rule-paper)] bg-[var(--bg-paper-elevated)] p-6">
           <p className="meta-label text-[11px] text-[var(--accent-vermilion)] m-0">
-            CẤU TRÚC CHUYÊN KHẢO 200 TRANG A4
+            CẤU TRÚC CHUYÊN KHẢO 6 PHẦN
           </p>
           <h1 className="heading-chapter text-[var(--ink-primary)] mt-2 mb-4">
             Kho Hồ sơ Mở rộng — Những Dòng Tên Không Khuất
@@ -120,8 +120,8 @@ export const ArchiveVaultPage: React.FC = () => {
                 <div className="meta-label text-[10px] text-[var(--accent-vermilion)]">
                   {b.partId}
                 </div>
-                <div className="font-mono-archival text-base mt-1">
-                  {b.targetPages} trang
+                <div className="font-ui text-xs text-[var(--ink-primary)] mt-1 leading-snug">
+                  {b.label}
                 </div>
               </div>
             ))}
@@ -172,7 +172,7 @@ export const ArchiveVaultPage: React.FC = () => {
                   <div>
                     <div className="flex items-center justify-between gap-2 mb-2">
                       <span className="meta-label text-[10px] text-[var(--accent-vermilion)]">
-                        {profile.indexLabel} // {profile.targetPrintPages} TRANG
+                        {profile.indexLabel}
                       </span>
                       <span className="meta-label text-[10px] text-[var(--ink-muted)]">
                         {profile.verificationStatus === 'verified'

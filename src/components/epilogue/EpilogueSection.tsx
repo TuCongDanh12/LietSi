@@ -56,7 +56,7 @@ export const EpilogueSection: React.FC = () => {
               href="#/print-book"
               className="inline-flex items-center gap-2 px-4 py-3 border border-[var(--accent-vermilion)] text-[var(--accent-vermilion)] hover:bg-[var(--accent-vermilion)] hover:text-white transition-colors ui-label text-xs uppercase tracking-wider"
             >
-              Bản sách chuyên khảo A4 (200 trang)
+              Bản sách chuyên khảo A4
             </a>
 
             <a

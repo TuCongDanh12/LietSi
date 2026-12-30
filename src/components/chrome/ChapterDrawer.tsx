@@ -106,7 +106,7 @@ export const ChapterDrawer: React.FC<ChapterDrawerProps> = ({
               onClick={onClose}
               className="block px-3 py-2 border border-[var(--rule-paper)] bg-[var(--bg-paper-elevated)] hover:border-[var(--accent-vermilion)] ui-label text-xs text-[var(--ink-primary)]"
             >
-              BẢN SÁCH CHUYÊN KHẢO A4 (~200 TRANG)
+              BẢN SÁCH CHUYÊN KHẢO A4
             </a>
           </div>
         </div>
