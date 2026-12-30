@@ -77,3 +77,19 @@ body {
 .print-only-book {
   display: none;
 }
+
+/* Clean Stage Mode for promo video recording (Shift + V) */
+html.clean-stage-mode,
+html.clean-stage-mode body {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+html.clean-stage-mode::-webkit-scrollbar,
+html.clean-stage-mode body::-webkit-scrollbar {
+  display: none;
+}
+
+html.clean-stage-mode .editorial-pending-box {
+  display: none !important;
+}

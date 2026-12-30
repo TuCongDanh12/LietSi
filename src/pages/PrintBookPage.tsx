@@ -11,6 +11,8 @@ import { ProfileDossierSpread } from '../components/monograph/ProfileDossierSpre
 import { RestorationBookSpread } from '../components/monograph/RestorationBookSpread';
 import { FactCheckBookTable } from '../components/monograph/FactCheckBookTable';
 import { SourceIndexSpread } from '../components/monograph/SourceIndexSpread';
+import { PoemPageSpread } from '../components/monograph/PoemPageSpread';
+import { LiteraryStorySpread } from '../components/monograph/LiteraryStorySpread';
 
 export const PrintBookPage: React.FC = () => {
   const [hidePendingMarkers, setHidePendingMarkers] = useState(false);
@@ -79,6 +81,13 @@ export const PrintBookPage: React.FC = () => {
             hidePendingMarkers={hidePendingMarkers}
           />
         ))}
+        {MONOGRAPH_DATA.part1.essays.map((essay) => (
+          <LiteraryStorySpread
+            key={essay.id}
+            item={essay}
+            className="monograph-sheet monograph-page-break"
+          />
+        ))}
 
         {/* PHẦN II */}
         <PartDividerPage
@@ -94,6 +103,13 @@ export const PrintBookPage: React.FC = () => {
             hidePendingMarkers={hidePendingMarkers}
           />
         ))}
+        {MONOGRAPH_DATA.part2.poems.map((poem) => (
+          <PoemPageSpread
+            key={poem.id}
+            poem={poem}
+            className="monograph-sheet monograph-page-break"
+          />
+        ))}
 
         {/* PHẦN III */}
         <PartDividerPage
@@ -101,6 +117,10 @@ export const PrintBookPage: React.FC = () => {
           title={MONOGRAPH_DATA.part3.meta.title}
           subtitle={MONOGRAPH_DATA.part3.meta.subtitle}
           targetPages={MONOGRAPH_DATA.part3.meta.targetPages}
+        />
+        <LiteraryStorySpread
+          item={MONOGRAPH_DATA.part3.shortStory}
+          className="monograph-sheet monograph-page-break"
         />
         <section className="monograph-sheet monograph-page-break">
           <p className="meta-label text-[10px] text-[#8B2626] m-0">
@@ -145,49 +165,26 @@ export const PrintBookPage: React.FC = () => {
         />
         <section className="monograph-sheet monograph-page-break">
           <p className="meta-label text-[10px] text-[#8B2626] m-0">
-            NHẬN DIỆN THỦ ĐOẠN &amp; GIẢI PHÁP CÔNG NGHỆ
+            ĐẤT NƯỚC ĐỔI MỚI &amp; MẠCH NGUỒN TRI ÂN
           </p>
           <h3 className="font-display text-2xl mt-1 mb-4 border-b border-[#1A1918] pb-2">
-            04 Nhóm thủ đoạn xuyên tạc &amp; Lá chắn kỹ thuật T07
+            Từ ký ức tới đất nước đổi mới hôm nay
           </h3>
           <div className="space-y-4">
-            {MONOGRAPH_DATA.part4.tactics.map((t) => (
+            {MONOGRAPH_DATA.part4.nationRenewalItems.map((item) => (
               <div
-                key={t.id}
+                key={item.id}
                 className="p-3 border border-[#1A1918] monograph-avoid-break"
               >
                 <p className="meta-label text-[9px] text-[#8B2626] m-0">
-                  {t.code}
+                  {item.location}
                 </p>
-                <h4 className="font-display text-base mt-1 mb-1">{t.name}</h4>
-                <p className="text-sm m-0">{t.mechanism}</p>
-                <p className="text-xs text-[#4A4742] mt-1.5 mb-0">
-                  <strong>Giải pháp:</strong> {t.counterMeasure}
-                </p>
+                <h4 className="font-display text-base mt-1 mb-1">{item.title}</h4>
+                <p className="text-sm mt-1 mb-0">{item.narrative}</p>
               </div>
             ))}
           </div>
-          <div className="mt-6 pt-4 border-t border-[#1A1918] space-y-2">
-            {MONOGRAPH_DATA.part4.safeguards.map((sg) => (
-              <p key={sg.id} className="text-xs m-0">
-                <strong>{sg.title}:</strong> {sg.architectureNote} (
-                {sg.t07Application})
-              </p>
-            ))}
-          </div>
         </section>
-        <FactCheckBookTable
-          cases={MONOGRAPH_DATA.part4.factChecks}
-          hidePendingMarkers={hidePendingMarkers}
-        />
-
-        {/* PHẦN V */}
-        <PartDividerPage
-          code={MONOGRAPH_DATA.part5.meta.code}
-          title={MONOGRAPH_DATA.part5.meta.title}
-          subtitle={MONOGRAPH_DATA.part5.meta.subtitle}
-          targetPages={MONOGRAPH_DATA.part5.meta.targetPages}
-        />
         <section className="monograph-sheet monograph-page-break">
           <p className="meta-label text-[10px] text-[#8B2626] m-0">
             PHÓNG SỰ ẢNH ĐỀN ƠN ĐÁP NGHĨA &amp; TẢN VĂN HỌC VIÊN T07
@@ -196,7 +193,7 @@ export const PrintBookPage: React.FC = () => {
             Những bàn tay tiếp nối
           </h3>
           <div className="grid grid-cols-2 gap-4">
-            {MONOGRAPH_DATA.part5.documentaryPhotos.map((d, i) => (
+            {MONOGRAPH_DATA.part4.documentaryPhotos.map((d, i) => (
               <figure
                 key={d.id}
                 className="border border-[#1A1918] p-2.5 m-0 monograph-avoid-break"
@@ -219,7 +216,7 @@ export const PrintBookPage: React.FC = () => {
             ))}
           </div>
           <div className="mt-6 pt-4 border-t border-[#1A1918] space-y-4">
-            {MONOGRAPH_DATA.part5.studentEssays.map((e) => (
+            {MONOGRAPH_DATA.part4.studentEssays.map((e) => (
               <div key={e.id} className="monograph-avoid-break">
                 <h4 className="font-display text-base m-0">{e.title}</h4>
                 <p className="meta-label text-[8pt] text-[#4A4742] mt-0.5 mb-2">
@@ -234,6 +231,50 @@ export const PrintBookPage: React.FC = () => {
             ))}
           </div>
         </section>
+
+        {/* PHẦN V */}
+        <PartDividerPage
+          code={MONOGRAPH_DATA.part5.meta.code}
+          title={MONOGRAPH_DATA.part5.meta.title}
+          subtitle={MONOGRAPH_DATA.part5.meta.subtitle}
+          targetPages={MONOGRAPH_DATA.part5.meta.targetPages}
+        />
+        {MONOGRAPH_DATA.part5.culturalEssays.map((essay) => (
+          <LiteraryStorySpread
+            key={essay.id}
+            item={essay}
+            className="monograph-sheet monograph-page-break"
+          />
+        ))}
+        <section className="monograph-sheet monograph-page-break">
+          <p className="meta-label text-[10px] text-[#8B2626] m-0">
+            NHẬN DIỆN THỦ ĐOẠN XUYÊN TẠC &amp; PHÒNG TUYẾN VĂN HÓA
+          </p>
+          <h3 className="font-display text-2xl mt-1 mb-4 border-b border-[#1A1918] pb-2">
+            04 Nhóm thủ đoạn xuyên tạc lịch sử
+          </h3>
+          <div className="space-y-4">
+            {MONOGRAPH_DATA.part5.tactics.map((t) => (
+              <div
+                key={t.id}
+                className="p-3 border border-[#1A1918] monograph-avoid-break"
+              >
+                <p className="meta-label text-[9px] text-[#8B2626] m-0">
+                  {t.code}
+                </p>
+                <h4 className="font-display text-base mt-1 mb-1">{t.name}</h4>
+                <p className="text-sm m-0">{t.mechanism}</p>
+                <p className="text-xs text-[#4A4742] mt-1.5 mb-0">
+                  <strong>Giải pháp:</strong> {t.counterMeasure}
+                </p>
+              </div>
+            ))}
+          </div>
+        </section>
+        <FactCheckBookTable
+          cases={MONOGRAPH_DATA.part5.factChecks}
+          hidePendingMarkers={hidePendingMarkers}
+        />
 
         {/* PHẦN VI */}
         <PartDividerPage
@@ -278,6 +319,21 @@ export const PrintBookPage: React.FC = () => {
                   )
                 )}
               </ul>
+            </div>
+            <div>
+              <p className="meta-label text-[9px] text-[#8B2626] m-0 mb-1">
+                3. KỊCH BẢN VIDEO PROMO 6 PHÂN CẢNH (150 GIÂY)
+              </p>
+              <ol className="pl-5 m-0 space-y-1 text-sm">
+                {MONOGRAPH_DATA.part6.promoVideoScenes.map((scene) => (
+                  <li key={scene.sceneIndex}>
+                    <strong>
+                      Phân cảnh {scene.sceneIndex} ({scene.timecode}):
+                    </strong>{' '}
+                    {scene.voiceoverText}
+                  </li>
+                ))}
+              </ol>
             </div>
           </div>
         </section>

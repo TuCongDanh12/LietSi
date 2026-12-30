@@ -12,6 +12,8 @@ import { Timeline80Years } from '../components/vault/Timeline80Years';
 import { FactCheckDossierView } from '../components/vault/FactCheckDossierView';
 import { EditorialText } from '../components/shared/EditorialText';
 import { InlineCitationBadge } from '../components/shared/InlineCitationBadge';
+import { PoemPageSpread } from '../components/monograph/PoemPageSpread';
+import { LiteraryStorySpread } from '../components/monograph/LiteraryStorySpread';
 
 export const ArchiveVaultPage: React.FC = () => {
   const [selectedPart, setSelectedPart] = useState<MonographPartId | 'ALL'>(
@@ -51,7 +53,7 @@ export const ArchiveVaultPage: React.FC = () => {
       !q || text.toLowerCase().includes(q);
     const matchesStatus = (status: string) =>
       statusFilter === 'ALL' || status === statusFilter;
-    return MONOGRAPH_DATA.part4.factChecks.filter(
+    return MONOGRAPH_DATA.part5.factChecks.filter(
       (f) =>
         matchesStatus(f.verificationStatus) &&
         matchesSearch(`${f.caseCode} ${f.topic} ${f.verifiedEvidence}`)
@@ -145,6 +147,11 @@ export const ArchiveVaultPage: React.FC = () => {
 
             <ParallelLetterViewer letters={filteredLetters} />
             <Timeline80Years milestones={MONOGRAPH_DATA.part1.timeline} />
+            <div className="space-y-6">
+              {MONOGRAPH_DATA.part1.essays.map((essay) => (
+                <LiteraryStorySpread key={essay.id} item={essay} />
+              ))}
+            </div>
           </section>
         )}
 
@@ -217,6 +224,12 @@ export const ArchiveVaultPage: React.FC = () => {
                 </article>
               ))}
             </div>
+
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-6 pt-4">
+              {MONOGRAPH_DATA.part2.poems.map((poem) => (
+                <PoemPageSpread key={poem.id} poem={poem} />
+              ))}
+            </div>
           </section>
         )}
 
@@ -234,6 +247,8 @@ export const ArchiveVaultPage: React.FC = () => {
                 {MONOGRAPH_DATA.part3.meta.subtitle}
               </p>
             </header>
+
+            <LiteraryStorySpread item={MONOGRAPH_DATA.part3.shortStory} />
 
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
               {MONOGRAPH_DATA.part3.ngsDeepDiveParagraphs.map((p, idx) => (
@@ -264,7 +279,65 @@ export const ArchiveVaultPage: React.FC = () => {
             </header>
 
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-              {MONOGRAPH_DATA.part4.tactics.map((t) => (
+              {MONOGRAPH_DATA.part4.nationRenewalItems.map((item) => (
+                <article
+                  key={item.id}
+                  className="p-5 border border-[var(--rule-paper)] bg-[var(--bg-paper-elevated)]"
+                >
+                <div className="flex items-center justify-between gap-2 meta-label text-[10px] text-[var(--accent-vermilion)]">
+                  <span>{item.location}</span>
+                  <InlineCitationBadge sourceId={item.sourceId} />
+                </div>
+                <h4 className="font-display text-base mt-2 mb-2">
+                  {item.title}
+                </h4>
+                <p className="font-prose text-sm text-[var(--ink-secondary)] mt-2 mb-0">
+                  {item.narrative}
+                </p>
+                </article>
+              ))}
+            </div>
+
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+              {MONOGRAPH_DATA.part4.studentEssays.map((e) => (
+                <div
+                  key={e.id}
+                  className="p-5 border border-[var(--rule-paper)] bg-[var(--bg-paper-elevated)]"
+                >
+                  <h4 className="font-display text-base m-0">{e.title}</h4>
+                  <p className="meta-label text-[10px] text-[var(--ink-muted)] mt-1 mb-2">
+                    {e.authorLabel}
+                  </p>
+                  <p className="font-prose text-sm text-[var(--ink-secondary)] m-0">
+                    {e.paragraphs[0]}
+                  </p>
+                </div>
+              ))}
+            </div>
+          </section>
+        )}
+
+        {/* PHẦN V & VI */}
+        {showPart('PART_5') && (
+          <section className="space-y-6">
+            <header className="pb-4 border-b border-[var(--rule-paper)]">
+              <span className="meta-label text-[var(--accent-vermilion)]">
+                {MONOGRAPH_DATA.part5.meta.code}
+              </span>
+              <h2 className="heading-chapter mt-1 mb-2">
+                {MONOGRAPH_DATA.part5.meta.title}
+              </h2>
+              <p className="prose-body text-sm text-[var(--ink-secondary)] m-0">
+                {MONOGRAPH_DATA.part5.meta.subtitle}
+              </p>
+            </header>
+
+            {MONOGRAPH_DATA.part5.culturalEssays.map((essay) => (
+              <LiteraryStorySpread key={essay.id} item={essay} />
+            ))}
+
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+              {MONOGRAPH_DATA.part5.tactics.map((t) => (
                 <div
                   key={t.id}
                   className="p-5 border border-[var(--rule-paper)] bg-[var(--bg-paper-elevated)]"
@@ -290,35 +363,24 @@ export const ArchiveVaultPage: React.FC = () => {
           </section>
         )}
 
-        {/* PHẦN V & VI */}
-        {(showPart('PART_5') || showPart('PART_6')) && (
-          <section className="grid grid-cols-1 md:grid-cols-2 gap-6">
-            {showPart('PART_5') && (
-              <div className="p-6 border border-[var(--rule-paper)] bg-[var(--bg-paper-elevated)]">
-                <span className="meta-label text-[var(--accent-vermilion)]">
-                  {MONOGRAPH_DATA.part5.meta.code}
-                </span>
-                <h3 className="font-display text-xl mt-1 mb-3">
-                  {MONOGRAPH_DATA.part5.meta.title}
-                </h3>
-                {MONOGRAPH_DATA.part5.studentEssays.map((e) => (
-                  <div key={e.id} className="mb-4 last:mb-0">
-                    <h4 className="font-display text-base m-0">{e.title}</h4>
-                    <p className="font-prose text-sm text-[var(--ink-secondary)] mt-1 mb-0">
-                      {e.paragraphs[0]}
-                    </p>
-                  </div>
-                ))}
-              </div>
-            )}
+        {showPart('PART_6') && (
+          <section className="space-y-6">
+            <header className="pb-4 border-b border-[var(--rule-paper)]">
+              <span className="meta-label text-[var(--accent-vermilion)]">
+                {MONOGRAPH_DATA.part6.meta.code}
+              </span>
+              <h2 className="heading-chapter mt-1 mb-2">
+                {MONOGRAPH_DATA.part6.meta.title}
+              </h2>
+              <p className="prose-body text-sm text-[var(--ink-secondary)] m-0">
+                {MONOGRAPH_DATA.part6.meta.subtitle}
+              </p>
+            </header>
 
-            {showPart('PART_6') && (
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
               <div className="p-6 border border-[var(--rule-paper)] bg-[var(--bg-paper-elevated)]">
-                <span className="meta-label text-[var(--accent-vermilion)]">
-                  {MONOGRAPH_DATA.part6.meta.code}
-                </span>
-                <h3 className="font-display text-xl mt-1 mb-3">
-                  {MONOGRAPH_DATA.part6.meta.title}
+                <h3 className="font-display text-lg mt-0 mb-3">
+                  Kiến trúc 3 tầng &amp; Bản Offline USB
                 </h3>
                 <ul className="space-y-2 pl-4 list-disc font-prose text-sm text-[var(--ink-secondary)] m-0">
                   {MONOGRAPH_DATA.part6.transferSpec.architectureOverview.map(
@@ -326,9 +388,30 @@ export const ArchiveVaultPage: React.FC = () => {
                       <li key={i}>{line}</li>
                     )
                   )}
+                  {MONOGRAPH_DATA.part6.transferSpec.offlineUsbGuide.map(
+                    (line, i) => (
+                      <li key={`usb-${i}`}>{line}</li>
+                    )
+                  )}
                 </ul>
               </div>
-            )}
+
+              <div className="p-6 border border-[var(--rule-paper)] bg-[var(--bg-paper-elevated)]">
+                <h3 className="font-display text-lg mt-0 mb-3">
+                  Kịch bản Video Promo 6 phân cảnh (2 phút 30 giây)
+                </h3>
+                <ol className="space-y-2 pl-4 list-decimal font-prose text-sm text-[var(--ink-secondary)] m-0">
+                  {MONOGRAPH_DATA.part6.promoVideoScenes.map((scene) => (
+                    <li key={scene.sceneIndex}>
+                      <strong>
+                        Phân cảnh {scene.sceneIndex} ({scene.timecode}):
+                      </strong>{' '}
+                      {scene.voiceoverText}
+                    </li>
+                  ))}
+                </ol>
+              </div>
+            </div>
           </section>
         )}
       </main>

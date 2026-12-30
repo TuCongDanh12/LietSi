@@ -23,7 +23,7 @@ export const EditorialText: React.FC<EditorialTextProps> = ({
   if (isDevPlaceholder) {
     return (
       <span
-        className={`inline-block font-mono-archival text-xs leading-relaxed px-2.5 py-1.5 border border-dashed border-[var(--accent-vermilion)] text-[var(--accent-vermilion)] bg-[#8B2626]/[0.05] ${className}`}
+        className={`editorial-pending-box inline-block font-mono-archival text-xs leading-relaxed px-2.5 py-1.5 border border-dashed border-[var(--accent-vermilion)] text-[var(--accent-vermilion)] bg-[#8B2626]/[0.05] ${className}`}
       >
         {text}
       </span>

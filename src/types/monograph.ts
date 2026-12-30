@@ -12,17 +12,66 @@ export type MonographPartId =
   | 'PART_5'
   | 'PART_6';
 
+export type ContentNature = 'archival-fact' | 'original-literary';
+
+export interface PoemInterlude {
+  id: string;
+  clusterOrPartId: string;
+  title: string;
+  stanzas: string[][]; // Mảng khổ thơ -> mảng dòng thơ
+  authorNote: string; // VD: "Sáng tác của nhóm tác giả — Học viện T07"
+  contentNature: 'original-literary';
+}
+
+export interface LiteraryEssayOrStory {
+  id: string;
+  genre: 'truyen-ngan' | 'tuy-but' | 'tan-van' | 'tieu-luan-van-hoa';
+  genreLabel: string; // "TRUYỆN NGẮN", "TÙY BÚT", "TẢN VĂN", "TIỂU LUẬN VĂN HÓA"
+  title: string;
+  epigraph?: string; // Câu đề từ ngắn
+  disclaimerNote?: string; // Bắt buộc với truyện ngắn
+  paragraphs: string[];
+  authorLabel: string;
+  contentNature: 'original-literary';
+  linkedSourceIds?: string[]; // Nguồn tham khảo bối cảnh thực tế (nếu có)
+}
+
+export interface NationRenewalItem {
+  id: string;
+  theme:
+    | 'doi-moi-dat-nuoc'
+    | 'toan-dan-cham-soc-nguoi-co-cong'
+    | 'vung-sau-bien-gioi';
+  title: string;
+  location: string;
+  imageUrl?: string;
+  narrative: string;
+  sourceId: string;
+  verificationStatus: VerificationStatus;
+  contentNature: 'archival-fact';
+}
+
+export interface PromoVideoScene {
+  sceneIndex: number; // 1..6 (tổng thời lượng 120–180 giây)
+  timecode: string; // VD: "00:00 – 00:25"
+  visualCue: string; // Phân cảnh quay màn hình từ Web / 3D
+  voiceoverText: string; // Lời bình đọc
+  musicMood: string;
+  linkedRouteOrAnchor: string; // VD: "#/#prologue", "#/#chapter-2-dna"
+}
+
 export interface ParallelLetterDoc {
   id: string;
   code: string; // VD: "VB-HCM-1947"
   title: string;
   writtenDate: string; // VD: "Tháng 7/1947"
   occasion: string;
-  originalParagraphs: string[]; // Cột trái: nguyên văn (hoặc nhãn [TRA CỨU CHÍNH THỐNG])
-  contextNote: string; // Cột phải: bối cảnh lịch sử
-  literaryCommentary: string[]; // Cột phải: bình luận dưới góc nhìn thế hệ trẻ
+  originalParagraphs: string[];
+  contextNote: string;
+  literaryCommentary: string[];
   sourceId: string;
   verificationStatus: VerificationStatus;
+  contentNature?: ContentNature;
 }
 
 export interface TimelineMilestone {
@@ -34,6 +83,7 @@ export interface TimelineMilestone {
   candSignificance: string;
   sourceId: string;
   verificationStatus: VerificationStatus;
+  contentNature?: ContentNature;
 }
 
 export type ProfileClusterId =
@@ -44,8 +94,8 @@ export type ProfileClusterId =
 
 export interface ExtendedProfileDossier extends HistoricalProfile {
   clusterId: ProfileClusterId;
-  featuredOnMainWeb: boolean; // true cho 03 hồ sơ ở trục chính #/, false cho hồ sơ ở Vault & Sách in
-  targetPrintPages: number; // 6 đến 8 trang/hồ sơ
+  featuredOnMainWeb: boolean;
+  targetPrintPages: number;
   archivalLettersOrQuotes?: Array<{
     title: string;
     dateLabel: string;
@@ -54,31 +104,33 @@ export interface ExtendedProfileDossier extends HistoricalProfile {
     sourceId: string;
   }>;
   verificationStatus: VerificationStatus;
+  contentNature?: ContentNature;
 }
 
 export interface DistortionTactic {
   id: string;
   code: string; // "TT-01" .. "TT-04"
   name: string;
-  mechanism: string; // Cơ chế vận hành của thủ đoạn xuyên tạc
-  cyberSigns: string[]; // Dấu hiệu nhận diện trên không gian mạng
-  counterMeasure: string; // Hướng đấu tranh phản bác bằng tư liệu & công nghệ
+  mechanism: string;
+  cyberSigns: string[];
+  counterMeasure: string;
 }
 
 export interface FactCheckCase {
   id: string;
   caseCode: string; // "DC-01" .. "DC-05"
   topic: string;
-  falseClaimSummary: string; // Tóm lược luận điệu sai trái/cắt ghép
-  verifiedEvidence: string; // Chứng cứ lịch sử gốc từ nguồn chính thống
+  falseClaimSummary: string;
+  verifiedEvidence: string;
   technicalVerificationNote: string;
   sourceIds: string[];
   verificationStatus: VerificationStatus;
+  contentNature?: ContentNature;
 }
 
 export interface TechnicalSafeguardItem {
   id: string;
-  title: string; // VD: "Mã băm toàn vẹn SHA-256"
+  title: string;
   problemAddressed: string;
   architectureNote: string;
   t07Application: string;
@@ -87,7 +139,7 @@ export interface TechnicalSafeguardItem {
 export interface StudentEssay {
   id: string;
   title: string;
-  authorLabel: string; // Vai trò/khóa học viên T07
+  authorLabel: string;
   writtenDate: string;
   paragraphs: string[];
 }

@@ -1,25 +1,126 @@
 import { CHAPTER_1_PROFILES } from '../chapter1Profiles';
-import type { ExtendedProfileDossier } from '../../types/monograph';
+import type { ExtendedProfileDossier, PoemInterlude } from '../../types/monograph';
 
 export const PART_2_META = {
   partId: 'PART_2' as const,
   code: 'PHẦN II',
-  title: 'Hồ sơ Ký ức (04 Chùm Thời kỳ)',
+  title: 'Hồ sơ Ký ức & Thi phẩm Tri ân',
   subtitle:
-    'Các hồ sơ nhân vật xuyên suốt từ kháng chiến chống Pháp, chống Mỹ, mặt trận thời bình đến những thương binh và Mẹ Việt Nam Anh hùng.',
-  targetPages: 66,
+    'Bốn chùm thơ – ký sự xuyên suốt từ kháng chiến chống Pháp, chống Mỹ (kề vai sát cánh cùng Quân đội và Nhân dân), mặt trận thời bình đến những người mẹ và thương binh.',
+  targetPages: 64,
 };
+
+export const CLUSTER_POEMS: PoemInterlude[] = [
+  {
+    id: 'poem-cluster-1',
+    clusterOrPartId: 'ANTI_FRENCH_1945_1954',
+    title: 'Trang giấy mỏng trước giờ lên đảo',
+    stanzas: [
+      [
+        'Tuổi mười chín chưa kịp may áo mới',
+        'Rừng dương xanh giữ lại bước chân người',
+        'Mắt mở thẳng nhìn về phía bình minh',
+        'Tên chị hóa thành sóng biếc trùng khơi.',
+      ],
+      [
+        'Từ Đất Đỏ đến Sầm Sơn sóng vỗ',
+        'Công an, Quân đội chung một chiến hào',
+        'Đêm không trăng thuyền dân quân rẽ nước',
+        'Giữ vẹn lời thề trước ngọn cờ sao.',
+      ],
+      [
+        'Tám mươi năm mực cũ vẫn còn thơm',
+        'Lật giở hồ sơ nghe gió biển gọi tên',
+        'Những dòng chữ không đóng dấu kết thúc',
+        'Sáng lặng thầm trong nhịp đập hôm nay.',
+      ],
+    ],
+    authorNote: 'Sáng tác của nhóm tác giả — Học viện T07',
+    contentNature: 'original-literary',
+  },
+  {
+    id: 'poem-cluster-2',
+    clusterOrPartId: 'ANTI_US_1954_1975',
+    title: 'Những bức thư nằm lại giữa Trường Sơn',
+    stanzas: [
+      [
+        'Nét bút xanh trên giấy pơ-luya mỏng',
+        'Gửi về quê hẹn ngày nước non liền',
+        'Chiến sĩ An ninh, bộ đội cùng chung bước',
+        'Giữ từng tấc rừng, giữ trọn niềm tin.',
+      ],
+      [
+        'Bốn người con đi qua bốn mùa lửa',
+        'Mẹ ở nhà lặng lẽ đếm từng thu',
+        'Bình yên hôm nay có màu xanh áo lính',
+        'Và giọt mồ hôi rơi xuống đất phù sa.',
+      ],
+      [
+        'Tên các anh khắc trên đá trắng',
+        'Vẫn ấm nồng như mới viết hôm qua.',
+      ],
+    ],
+    authorNote: 'Sáng tác của nhóm tác giả — Học viện T07',
+    contentNature: 'original-literary',
+  },
+  {
+    id: 'poem-cluster-3',
+    clusterOrPartId: 'PEACETIME_DUTY',
+    title: 'Ngược chiều dòng người chạy',
+    stanzas: [
+      [
+        'Chiều tháng Tám phố phường vừa lên đèn',
+        'Ngọn lửa dữ bủa vây tầng khói trắng',
+        'Các anh bước ngược chiều người chạy thoát',
+        'Để lại phía sau tám nhịp thở bình yên.',
+      ],
+      [
+        'Từ phố Quan Hoa đến sương mù biên giới',
+        'Mặt trận thời bình chẳng có tiếng súng vang',
+        'Nhưng vẫn có những người nằm xuống',
+        'Giữ cho giấc ngủ nhân dân được vẹn toàn.',
+      ],
+      [
+        'Tuổi mười chín của người lính cứu hỏa',
+        'Đứng ngang hàng cùng tuổi trẻ hôm nay.',
+      ],
+    ],
+    authorNote: 'Sáng tác của nhóm tác giả — Học viện T07',
+    contentNature: 'original-literary',
+  },
+  {
+    id: 'poem-cluster-4',
+    clusterOrPartId: 'WOUNDED_AND_MOTHERS',
+    title: 'Vết thương mỗi độ trở trời',
+    stanzas: [
+      [
+        'Có những vết thương không nằm trên trang sử',
+        'Mà nằm trong đêm gió lạnh trở mùa',
+        'Người thương binh vẫn lặng thầm giữ phố',
+        'Dấu đạn năm nào hóa thành bản lĩnh xưa.',
+      ],
+      [
+        'Mái tóc mẹ bạc cùng năm tháng đợi',
+        'Bàn tay gầy nâng kỷ vật con trai',
+        'Chúng con đến bằng nhịp cầu thế hệ',
+        'Viết tiếp lời thề không để khuất tên ai.',
+      ],
+    ],
+    authorNote: 'Sáng tác của nhóm tác giả — Học viện T07',
+    contentNature: 'original-literary',
+  },
+];
 
 const [mainP1, mainP2, mainP3] = CHAPTER_1_PROFILES;
 
 export const EXTENDED_PROFILES: ExtendedProfileDossier[] = [
-  // Chùm 1: Kháng chiến chống Pháp (1945–1954)
   {
     ...mainP1!,
     clusterId: 'ANTI_FRENCH_1945_1954',
     featuredOnMainWeb: true,
     targetPrintPages: 8,
     verificationStatus: 'verified',
+    contentNature: 'archival-fact',
   },
   {
     id: 'profile-ext-1b',
@@ -31,11 +132,11 @@ export const EXTENDED_PROFILES: ExtendedProfileDossier[] = [
     targetPrintPages: 7,
     fullName: 'Anh hùng Lực lượng vũ trang nhân dân Nguyễn Thị Lợi (A16)',
     lifespan: '1911 – 27/09/1950',
-    unit: 'Tổ điệp báo A13 — Ty Điệp báo Nha Công an Trung ương',
+    unit: 'Tổ điệp báo A13 — Ty Điệp báo Nha Công an Trung ương (phối hợp dân quân Sầm Sơn)',
     locationName: 'Châu Đốc (An Giang) — Biển Sầm Sơn (Thanh Hóa)',
     coordinatesLabel: "19°44'B — 105°54'Đ",
     leadExcerpt:
-      'Đóng vai “phu nhân Quốc vụ khanh” mang theo va-li hơn 30kg thuốc nổ lên thông báo hạm Amyot d’Inville ngoài khơi Sầm Sơn rạng sáng 27/9/1950, nữ điệp báo A16 đã hy sinh anh dũng ở tuổi 39.',
+      'Đóng vai “phu nhân Quốc vụ khanh” mang theo va-li hơn 30kg thuốc nổ lên thông báo hạm Amyot d’Inville ngoài khơi Sầm Sơn rạng sáng 27/9/1950, nữ điệp báo A16 cùng tổ công tác và dân quân địa phương đã lập nên chiến công vang dội.',
     paragraphs: [
       {
         id: 'ext-1b-1',
@@ -43,7 +144,7 @@ export const EXTENDED_PROFILES: ExtendedProfileDossier[] = [
       },
       {
         id: 'ext-1b-2',
-        text: 'Khoảng 3 giờ sáng ngày 27/9/1950, trên vùng biển Sầm Sơn, khối thuốc nổ do Tổ điệp báo A13 bố trí cùng sự cảm tử của đồng chí Nguyễn Thị Lợi đã đánh đắm hoàn toàn thông báo hạm Amyot d’Inville của Pháp, tiêu diệt hơn 200 sĩ quan, binh lính địch cùng hàng trăm tấn vũ khí, làm phá sản âm mưu đánh chiếm vùng tự do Khu 4.',
+        text: 'Đêm 26 rạng sáng 27/9/1950, được sự hỗ trợ mật thiết của đội dân quân và nhân dân vùng biển Sầm Sơn đưa thuyền áp sát mục tiêu, khối thuốc nổ do Tổ điệp báo A13 bố trí cùng sự cảm tử của đồng chí Nguyễn Thị Lợi đã đánh đắm hoàn toàn thông báo hạm Amyot d’Inville, phá sản âm mưu đánh chiếm vùng tự do Khu 4.',
       },
       {
         id: 'ext-1b-3',
@@ -53,9 +154,8 @@ export const EXTENDED_PROFILES: ExtendedProfileDossier[] = [
     artifacts: [],
     sourceIds: ['src-ntl-1950'],
     verificationStatus: 'verified',
+    contentNature: 'archival-fact',
   },
-
-  // Chùm 2: Kháng chiến chống Mỹ & An ninh miền Nam (1954–1975)
   {
     id: 'profile-ext-2a',
     indexLabel: 'HỒ SƠ MỞ RỘNG 03',
@@ -64,31 +164,32 @@ export const EXTENDED_PROFILES: ExtendedProfileDossier[] = [
     clusterId: 'ANTI_US_1954_1975',
     featuredOnMainWeb: false,
     targetPrintPages: 8,
-    fullName: 'Bốn liệt sĩ Ban An ninh tỉnh Quảng Nam — Quảng Đà (Gia đình Mẹ VNAH Nguyễn Thị Miễn)',
+    fullName:
+      'Bốn liệt sĩ Ban An ninh tỉnh Quảng Nam — Quảng Đà (Gia đình Mẹ VNAH Nguyễn Thị Miễn)',
     lifespan: 'Hy sinh trong giai đoạn 1967–1975',
-    unit: 'Ban An ninh tỉnh Quảng Nam / Quảng Đà & Ban An ninh huyện Bắc Tam Kỳ',
+    unit: 'Ban An ninh tỉnh Quảng Nam / Quảng Đà (kề vai chiến đấu cùng Quân giải phóng & Nhân dân)',
     locationName: 'Quảng Nam — Đà Nẵng',
     coordinatesLabel: "15°34'B — 108°28'Đ",
     leadExcerpt:
-      'Bốn người con trai của Mẹ Việt Nam Anh hùng Nguyễn Thị Miễn cùng công tác trong lực lượng Ban An ninh và lần lượt ngã xuống trên chiến trường miền Nam từ năm 1967 đến năm 1975.',
+      'Bốn người con trai của Mẹ Việt Nam Anh hùng Nguyễn Thị Miễn cùng công tác trong lực lượng Ban An ninh, sát cánh cùng bộ đội và du kích địa phương, lần lượt ngã xuống từ năm 1967 đến năm 1975.',
     paragraphs: [
       {
         id: 'ext-2a-1',
-        text: 'Trong những năm tháng ác liệt nhất của cuộc kháng chiến chống Mỹ tại chiến trường Quảng Nam — Quảng Đà, bốn anh em ruột trong gia đình Mẹ Nguyễn Thị Miễn đều đứng trong hàng ngũ lực lượng An ninh nhân dân: Lương Văn Châu (công tác tại Ban An ninh tỉnh, hy sinh năm 1967), Lương Văn Trương (Đội trưởng Đội trinh sát Ban An ninh tỉnh, hy sinh năm 1968), Lương Văn Sơn (công tác tại Ban An ninh tỉnh Quảng Đà, hy sinh năm 1972) và Lương Văn Bửu (Phó Trưởng ban An ninh huyện Bắc Tam Kỳ, hy sinh năm 1975).',
+        text: 'Trong những năm tháng ác liệt nhất của cuộc kháng chiến chống Mỹ tại chiến trường Quảng Nam — Quảng Đà, bốn anh em ruột trong gia đình Mẹ Nguyễn Thị Miễn đều đứng trong hàng ngũ lực lượng An ninh nhân dân: Lương Văn Châu (hy sinh năm 1967), Lương Văn Trương (Đội trưởng Đội trinh sát Ban An ninh tỉnh, hy sinh năm 1968), Lương Văn Sơn (hy sinh năm 1972) và Lương Văn Bửu (Phó Trưởng ban An ninh huyện Bắc Tam Kỳ, hy sinh năm 1975).',
       },
     ],
     artifacts: [],
     sourceIds: ['src-mvnah-qn'],
     verificationStatus: 'verified',
+    contentNature: 'archival-fact',
   },
-
-  // Chùm 3: Mặt trận thời bình
   {
     ...mainP2!,
     clusterId: 'PEACETIME_DUTY',
     featuredOnMainWeb: true,
     targetPrintPages: 8,
     verificationStatus: 'verified',
+    contentNature: 'archival-fact',
   },
   {
     id: 'profile-ext-3b',
@@ -98,7 +199,8 @@ export const EXTENDED_PROFILES: ExtendedProfileDossier[] = [
     clusterId: 'PEACETIME_DUTY',
     featuredOnMainWeb: false,
     targetPrintPages: 7,
-    fullName: 'Đại úy Sầm Quốc Nghĩa (1991–2020) & Trung tá Vi Văn Luân (1981–2021)',
+    fullName:
+      'Đại úy Sầm Quốc Nghĩa (1991–2020) & Trung tá Vi Văn Luân (1981–2021)',
     lifespan: 'Hy sinh ngày 22/03/2020 & 06/02/2021',
     unit: 'Công an huyện Quế Phong (Nghệ An) & Công an xã Pù Nhi, Mường Lát (Thanh Hóa)',
     locationName: 'Biên giới Nghệ An — Thanh Hóa',
@@ -118,15 +220,15 @@ export const EXTENDED_PROFILES: ExtendedProfileDossier[] = [
     artifacts: [],
     sourceIds: ['src-sqn-2020'],
     verificationStatus: 'verified',
+    contentNature: 'archival-fact',
   },
-
-  // Chùm 4: Vết thương còn ở lại
   {
     ...mainP3!,
     clusterId: 'WOUNDED_AND_MOTHERS',
     featuredOnMainWeb: true,
     targetPrintPages: 8,
     verificationStatus: 'verified',
+    contentNature: 'archival-fact',
   },
   {
     id: 'profile-ext-4b',
@@ -136,7 +238,8 @@ export const EXTENDED_PROFILES: ExtendedProfileDossier[] = [
     clusterId: 'WOUNDED_AND_MOTHERS',
     featuredOnMainWeb: false,
     targetPrintPages: 7,
-    fullName: 'Mẹ Việt Nam Anh hùng Lê Thị Mỵ (1901–1989) & Mẹ VNAH Nguyễn Thị Miễn',
+    fullName:
+      'Mẹ Việt Nam Anh hùng Lê Thị Mỵ (1901–1989) & Mẹ VNAH Nguyễn Thị Miễn',
     lifespan: 'Kháng chiến chống Pháp & chống Mỹ',
     unit: 'Thân nhân liệt sĩ & Cán bộ Công an nhân dân',
     locationName: 'Miền Trung — Cả nước',
@@ -152,5 +255,6 @@ export const EXTENDED_PROFILES: ExtendedProfileDossier[] = [
     artifacts: [],
     sourceIds: ['src-mvnah-qn'],
     verificationStatus: 'verified',
+    contentNature: 'archival-fact',
   },
 ];

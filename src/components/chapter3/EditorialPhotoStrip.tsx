@@ -27,6 +27,19 @@ export const EditorialPhotoStrip: React.FC = () => {
           accent="vermilion"
         />
 
+        {/* Đoạn chuyển từ ký ức tới đất nước đổi mới hôm nay */}
+        <aside className="mb-12 border-l-2 border-[var(--accent-vermilion)] bg-[var(--bg-paper)] p-6 md:p-8">
+          <p className="meta-label text-[10px] text-[var(--accent-vermilion)] m-0">
+            MẠCH NGUỒN TRI ÂN // TỪ KÝ ỨC TỚI ĐẤT NƯỚC ĐỔI MỚI HÔM NAY
+          </p>
+          <h4 className="font-display text-xl md:text-2xl text-[var(--ink-primary)] mt-2 mb-3">
+            Ánh sáng của hôm nay được thắp từ những trang ký ức không khuất
+          </h4>
+          <p className="prose-body text-sm md:text-base text-[var(--ink-secondary)] m-0 max-w-3xl">
+            Tri ân thế hệ cha anh không chỉ là giữ nguyên vẹn những kỷ vật trong bảo tàng, mà là biến lòng biết ơn thành động lực xây dựng đất nước đổi mới, văn minh và bình yên hôm nay. Dưới ánh sáng Đại hội XIV và Nghị quyết 80-NĐ/TW về phát triển văn hóa Việt Nam, mỗi học viên Học viện Kỹ thuật và Công nghệ an ninh (T07) tiếp nối truyền thống bằng tri thức khoa học và trái tim nhân văn.
+          </p>
+        </aside>
+
         {/* Bố cục tạp chí bất đối xứng: nhịp 1 ảnh lớn + 2 ảnh nhỏ */}
         <div className="space-y-10">
           {DOCUMENTARY_PHOTOS.map((photo, idx) => {

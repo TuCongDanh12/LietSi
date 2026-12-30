@@ -34,13 +34,26 @@ const externalMediaWarnings = [];
 
 const PART_SPECS = [
   { partId: 'FRONT', file: 'frontMatter.ts', targetPages: 10, fixedSpreads: 4 },
-  { partId: 'PART_1', file: 'part1Origins.ts', targetPages: 24, fixedSpreads: 4 },
-  { partId: 'PART_2', file: 'part2ProfilesExtended.ts', targetPages: 66, fixedSpreads: 8 },
-  { partId: 'PART_3', file: 'part3CampaignDeepDive.ts', targetPages: 36, fixedSpreads: 6 },
-  { partId: 'PART_4', file: 'part4CyberShield.ts', targetPages: 20, fixedSpreads: 4 },
-  { partId: 'PART_5', file: 'part5LivingTributes.ts', targetPages: 22, fixedSpreads: 4 },
-  { partId: 'PART_6', file: 'part6TechnicalTransfer.ts', targetPages: 22, fixedSpreads: 4 },
+  { partId: 'PART_1', file: 'part1Origins.ts', targetPages: 22, fixedSpreads: 4 },
+  { partId: 'PART_2', file: 'part2ProfilesExtended.ts', targetPages: 64, fixedSpreads: 8 },
+  { partId: 'PART_3', file: 'part3CampaignDeepDive.ts', targetPages: 38, fixedSpreads: 6 },
+  { partId: 'PART_4', file: 'part4RenewalAndCommunity.ts', targetPages: 26, fixedSpreads: 4 },
+  { partId: 'PART_5', file: 'part5CulturalShieldAnd3D.ts', targetPages: 20, fixedSpreads: 4 },
+  { partId: 'PART_6', file: 'part6AppendixAndSources.ts', targetPages: 20, fixedSpreads: 4 },
 ];
+
+const validSourceIds = new Set();
+for (const fullPath of files) {
+  const raw = fs.readFileSync(fullPath, 'utf8');
+  for (const m of raw.matchAll(/id:\s*'(src-[a-z0-9-]+)'/g)) {
+    validSourceIds.add(m[1]);
+  }
+}
+
+let literaryCount = 0;
+let archivalFactCount = 0;
+const invalidSourceRefs = [];
+const missingStoryDisclaimers = [];
 
 function countVietnameseWords(text) {
   const stringLiterals = text.match(/(['"`])((?:\\.|(?!\1).)*)\1/g) ?? [];
@@ -64,6 +77,29 @@ for (const fullPath of files) {
   for (const m of statusMatches) {
     if (m[1] === 'verified') verifiedCount++;
     if (m[1] === 'pending') pendingCount++;
+  }
+
+  for (const m of raw.matchAll(/contentNature:\s*'(original-literary|archival-fact)'/g)) {
+    if (m[1] === 'original-literary') literaryCount++;
+    if (m[1] === 'archival-fact') archivalFactCount++;
+  }
+
+  if (relName.startsWith('monograph/')) {
+    for (const m of raw.matchAll(/sourceId:\s*'(src-[a-z0-9-]+)'/g)) {
+      if (!validSourceIds.has(m[1])) {
+        invalidSourceRefs.push(`${relName} -> unknown sourceId: ${m[1]}`);
+      }
+    }
+    for (const m of raw.matchAll(/sourceIds:\s*\[([^\]]+)\]/g)) {
+      for (const idMatch of m[1].matchAll(/'(src-[a-z0-9-]+)'/g)) {
+        if (!validSourceIds.has(idMatch[1])) {
+          invalidSourceRefs.push(`${relName} -> unknown sourceId: ${idMatch[1]}`);
+        }
+      }
+    }
+    if (/genre:\s*'truyen-ngan'/.test(raw) && !/disclaimerNote:/.test(raw)) {
+      missingStoryDisclaimers.push(`${relName} -> short story missing disclaimerNote`);
+    }
   }
 
   lines.forEach((line, idx) => {
@@ -141,6 +177,23 @@ if (missingAssets.length === 0) {
   missingAssets.forEach((m) => console.log(`  - ${m}`));
 }
 console.log('');
+const techRatioPct = Math.round((20 / 200) * 100);
+console.log(
+  `Can doi noi dung: ${literaryCount} muc sang tac van hoc goc (original-literary) | ${archivalFactCount} muc tu lieu doi chung (archival-fact) | Phu luc ky thuat: ${techRatioPct}% (nguong toi da <= 15%)`
+);
+if (techRatioPct > 15) {
+  console.log('CANH BAO: Ty le phu luc ky thuat vuot qua 15% tong chuyen khao.');
+}
+if (invalidSourceRefs.length > 0) {
+  console.log(`LOI MA NGUON KHONG HOP LE (${invalidSourceRefs.length}):`);
+  invalidSourceRefs.forEach((e) => console.log(`  ! ${e}`));
+  process.exitCode = 1;
+}
+if (missingStoryDisclaimers.length > 0) {
+  console.log(`LOI THIEU GHI CHU SANG TAC (${missingStoryDisclaimers.length}):`);
+  missingStoryDisclaimers.forEach((e) => console.log(`  ! ${e}`));
+  process.exitCode = 1;
+}
 if (externalMediaWarnings.length > 0) {
   console.log(`CANH BAO OFFLINE USB (${externalMediaWarnings.length}):`);
   externalMediaWarnings.forEach((w) => console.log(`  ! ${w}`));

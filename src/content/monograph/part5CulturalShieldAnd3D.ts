@@ -1,17 +1,36 @@
+import { MEMORIAL_PLAQUES, SEED_TRIBUTES } from '../chapter3Memorial';
 import type {
   DistortionTactic,
   FactCheckCase,
-  TechnicalSafeguardItem,
+  LiteraryEssayOrStory,
 } from '../../types/monograph';
 
-export const PART_4_META = {
-  partId: 'PART_4' as const,
-  code: 'PHẦN IV',
-  title: 'Lá chắn Ký ức trên không gian mạng',
+export const PART_5_META = {
+  partId: 'PART_5' as const,
+  code: 'PHẦN V',
+  title: 'Ánh đèn Không tắt — Không gian Văn hóa & Lá chắn Ký ức',
   subtitle:
-    'Nhận diện 4 nhóm thủ đoạn xuyên tạc lịch sử, Bộ Hồ sơ Đối chứng Fact-Check và giải pháp kỹ thuật bảo vệ toàn vẹn tư liệu số của Học viện T07.',
+    'Tiểu luận văn hóa về sứ mệnh giữ gìn ký ức trong kỷ nguyên số, nhận diện luận điệu xuyên tạc lịch sử, Bộ Hồ sơ Đối chứng Fact-Check và Bức tường Ký ức.',
   targetPages: 20,
 };
+
+export const CULTURAL_ESSAYS: LiteraryEssayOrStory[] = [
+  {
+    id: 'essay-vh-01',
+    genre: 'tieu-luan-van-hoa',
+    genreLabel: 'TIỂU LUẬN VĂN HÓA',
+    title: 'Ký ức lịch sử như một “phòng tuyến mềm” của văn hóa dân tộc',
+    epigraph:
+      'Tiểu luận về trách nhiệm gìn giữ sự thật lịch sử trước làn sóng thông tin nhiễu trên không gian mạng',
+    authorLabel: 'Nhóm tác giả Học viện T07',
+    contentNature: 'original-literary',
+    paragraphs: [
+      'Một dân tộc chỉ thực sự vững vàng trước những biến động toàn cầu khi ký ức tập thể của dân tộc ấy không bị đứt gãy. Trong thời đại mạng xã hội vận hành theo tốc độ từng giây, điều dễ tổn thương nhất không phải là những bức tượng đài bằng đá, mà là niềm tin của thế hệ trẻ vào câu chuyện cội nguồn nếu thiếu đi những hình thức kể chuyện giàu tính thẩm mỹ và đáng tin cậy.',
+      'Bảo vệ nền tảng tư tưởng của Đảng và bảo vệ sự thật lịch sử trên không gian mạng vì thế không chỉ là phản bác các luận điệu sai trái bằng mệnh lệnh hành chính. Đó trước hết phải là một hành động văn hóa: kể lại sự thật bằng ngôn ngữ đẹp, minh bạch nguồn gốc tư liệu và chạm tới rung cảm tự nhiên của con người.',
+      'Khi từng bức ảnh tư liệu đều có mã đối chiếu nguồn kiểm chứng, từng dòng thơ và từng trang tản văn đều cất lên từ sự trân trọng sự thật, bản thân tác phẩm nghệ thuật đã trở thành một “lá chắn văn hóa” tự thân — lặng lẽ, bền bỉ và có sức thuyết phục lâu dài.',
+    ],
+  },
+];
 
 export const DISTORTION_TACTICS: DistortionTactic[] = [
   {
@@ -81,6 +100,7 @@ export const FACT_CHECK_CASES: FactCheckCase[] = [
       'Đối chiếu chéo hồ sơ TL-LS-01 và danh mục lưu trữ chính thống của Bảo tàng Công an nhân dân.',
     sourceIds: ['src-vts-01'],
     verificationStatus: 'verified',
+    contentNature: 'archival-fact',
   },
   {
     id: 'dc-02',
@@ -94,6 +114,7 @@ export const FACT_CHECK_CASES: FactCheckCase[] = [
       'Đối chiếu nguồn TL-500-01 và TL-500-02 từ Cổng TTĐT Bộ Công an.',
     sourceIds: ['src-500-01', 'src-500-02'],
     verificationStatus: 'verified',
+    contentNature: 'archival-fact',
   },
   {
     id: 'dc-03',
@@ -107,38 +128,14 @@ export const FACT_CHECK_CASES: FactCheckCase[] = [
       'Đối chiếu trực tiếp với các văn bản quy phạm pháp luật công bố công khai trên Cổng TTĐT Chính phủ.',
     sourceIds: ['src-sl-20', 'src-pl-2020', 'src-dc-01'],
     verificationStatus: 'verified',
+    contentNature: 'archival-fact',
   },
 ];
 
-export const TECHNICAL_SAFEGUARDS: TechnicalSafeguardItem[] = [
-  {
-    id: 'sg-sha256',
-    title: 'Mã băm toàn vẹn SHA-256 cho tệp tư liệu gốc',
-    problemAddressed:
-      'Ngăn chặn việc đánh tráo hoặc chỉnh sửa ngầm ảnh tư liệu lịch sử sau khi số hóa.',
-    architectureNote:
-      'Mỗi bản quét gốc độ phân giải cao được tính hàm băm SHA-256 và lưu kèm trong hồ sơ xuất xứ.',
-    t07Application:
-      'Học viên Học viện Kỹ thuật và Công nghệ an ninh ứng dụng kiểm tra toàn vẹn kho tư liệu số của đơn vị.',
-  },
-  {
-    id: 'sg-provenance',
-    title: 'Siêu dữ liệu xuất xứ (Content Provenance & Inline Citation)',
-    problemAddressed:
-      'Khắc phục tình trạng thông tin lịch sử bị tách rời khỏi nguồn công bố khi chia sẻ trên mạng.',
-    architectureNote:
-      'Gắn chặt mã nguồn `[TL-...]` và trạng thái kiểm chứng `verified/pending` trực tiếp vào từng đoạn văn và chú thích ảnh.',
-    t07Application:
-      'Triển khai trực tiếp trên nền tảng ấn phẩm "Những Dòng Tên Không Khuất".',
-  },
-  {
-    id: 'sg-offline',
-    title: 'Kiến trúc đóng gói độc lập không phụ thuộc máy chủ ngoài',
-    problemAddressed:
-      'Bảo đảm tính ổn định, an toàn thông tin và khả năng truy cập tại vùng sâu, vùng xa, biên giới, hải đảo.',
-    architectureNote:
-      'Bundle toàn bộ font chữ, ảnh, âm thanh và mã nguồn tĩnh thành gói USB 1-click chạy qua localhost HTTP.',
-    t07Application:
-      'Phục vụ sinh hoạt chính trị và giáo dục truyền thống tại các đơn vị cơ sở.',
-  },
-];
+export const PART_5_DATA = {
+  culturalEssays: CULTURAL_ESSAYS,
+  tactics: DISTORTION_TACTICS,
+  factChecks: FACT_CHECK_CASES,
+  memorialPlaques: MEMORIAL_PLAQUES,
+  seedTributes: SEED_TRIBUTES,
+};

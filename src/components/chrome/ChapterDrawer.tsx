@@ -5,6 +5,8 @@ import { CHAPTER_NAV_ITEMS, SITE_META } from '../../content/siteMeta';
 interface ChapterDrawerProps {
   open: boolean;
   activeSectionId: string;
+  cleanStageMode?: boolean;
+  onToggleCleanStage?: () => void;
   onClose: () => void;
   onSelectSection: (sectionId: string) => void;
 }
@@ -12,6 +14,8 @@ interface ChapterDrawerProps {
 export const ChapterDrawer: React.FC<ChapterDrawerProps> = ({
   open,
   activeSectionId,
+  cleanStageMode = false,
+  onToggleCleanStage,
   onClose,
   onSelectSection,
 }) => {
@@ -108,6 +112,20 @@ export const ChapterDrawer: React.FC<ChapterDrawerProps> = ({
             >
               BẢN SÁCH CHUYÊN KHẢO A4
             </a>
+            {onToggleCleanStage && (
+              <button
+                type="button"
+                onClick={() => {
+                  onToggleCleanStage();
+                  onClose();
+                }}
+                className="w-full text-left px-3 py-2 border border-[var(--rule-paper)] bg-[var(--bg-paper-elevated)] hover:border-[var(--accent-vermilion)] ui-label text-xs text-[var(--ink-primary)] cursor-pointer"
+              >
+                {cleanStageMode
+                  ? 'THOÁT CHẾ ĐỘ QUAY SÂN KHẤU (SHIFT+V)'
+                  : 'CHẾ ĐỘ QUAY SÂN KHẤU (SHIFT+V)'}
+              </button>
+            )}
           </div>
         </div>
 

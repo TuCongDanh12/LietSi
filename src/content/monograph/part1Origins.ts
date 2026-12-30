@@ -1,12 +1,16 @@
-import type { ParallelLetterDoc, TimelineMilestone } from '../../types/monograph';
+import type {
+  LiteraryEssayOrStory,
+  ParallelLetterDoc,
+  TimelineMilestone,
+} from '../../types/monograph';
 
 export const PART_1_META = {
   partId: 'PART_1' as const,
   code: 'PHẦN I',
   title: 'Cội nguồn Đạo lý (1947–2027)',
   subtitle:
-    'Từ bức thư mùa thu năm 1947 của Chủ tịch Hồ Chí Minh đến hệ thống chính sách và phong trào Đền ơn đáp nghĩa suốt 80 năm.',
-  targetPages: 24,
+    'Ánh sáng từ bức thư mùa thu năm 1947 của Chủ tịch Hồ Chí Minh, chùm tùy bút văn học và biên niên sử tám thập kỷ đạo lý “Uống nước nhớ nguồn”.',
+  targetPages: 22,
 };
 
 export const PARALLEL_LETTERS: ParallelLetterDoc[] = [
@@ -30,6 +34,7 @@ export const PARALLEL_LETTERS: ParallelLetterDoc[] = [
     ],
     sourceId: 'src-277-01',
     verificationStatus: 'verified',
+    contentNature: 'archival-fact',
   },
   {
     id: 'letter-1948',
@@ -48,6 +53,7 @@ export const PARALLEL_LETTERS: ParallelLetterDoc[] = [
     ],
     sourceId: 'src-hcm-1948',
     verificationStatus: 'verified',
+    contentNature: 'archival-fact',
   },
   {
     id: 'letter-1952',
@@ -66,6 +72,48 @@ export const PARALLEL_LETTERS: ParallelLetterDoc[] = [
     ],
     sourceId: 'src-hcm-1952',
     verificationStatus: 'verified',
+    contentNature: 'archival-fact',
+  },
+];
+
+export const PART_1_ESSAYS: LiteraryEssayOrStory[] = [
+  {
+    id: 'tuybut-1947',
+    genre: 'tuy-but',
+    genreLabel: 'TÙY BÚT VĂN HỌC',
+    title: 'Ánh sáng từ bức thư mùa thu năm 1947',
+    epigraph: '“Tổ quốc, đồng bào phải biết ơn, phải giúp đỡ những người con anh dũng ấy.”',
+    paragraphs: [
+      'Có những văn bản lịch sử không nằm yên trong tủ kính bảo tàng; chúng đi thẳng vào nếp sống của một dân tộc. Bức thư Chủ tịch Hồ Chí Minh viết giữa núi rừng Việt Bắc tháng 7 năm 1947 bắt đầu bằng một câu hỏi giản dị mà lay động: ai là người xung phong trước hết khi giang san bị uy hiếp? Câu hỏi ấy không dành riêng cho mùa thu năm bốn bảy, mà vọng suốt tám mươi năm qua từng thế hệ.',
+      'Giữa những năm đầu kháng chiến thiếu thốn đủ bề, chiếc áo lụa và một tháng lương của vị Chủ tịch nước gửi vào quỹ thương binh mang ý nghĩa lớn hơn giá trị vật chất. Đó là cách Người đặt chuẩn mực cho một đạo lý: lòng biết ơn phải bắt đầu từ hành động cụ thể và sự sẻ chia ngang hàng, không bao giờ là sự ban phát.',
+    ],
+    authorLabel: 'Sáng tác của nhóm tác giả — Học viện T07',
+    contentNature: 'original-literary',
+    linkedSourceIds: ['src-277-01'],
+  },
+  {
+    id: 'tuybut-dao-ly',
+    genre: 'tuy-but',
+    genreLabel: 'TÙY BÚT VĂN HỌC',
+    title: 'Đảng, Bác Hồ và đạo lý “Uống nước nhớ nguồn” suốt tám thập kỷ',
+    paragraphs: [
+      'Từ Sắc lệnh số 20/SL ký đầu xuân 1947 đến Pháp lệnh Ưu đãi người có công năm 2020 và Chiến dịch 500 ngày đêm hôm nay, mạch nguồn nhân văn của Đảng và Nhà nước chưa từng đứt đoạn. Mỗi thời kỳ có một hình thức chăm lo khác nhau, nhưng điểm tựa tinh thần vẫn là lời dặn năm xưa: không để bất kỳ sự hy sinh nào bị quên lãng.',
+      'Với những người trẻ mặc sắc phục Công an nhân dân, truyền thống ấy không chỉ hiện lên trong các buổi lễ thắp nến tháng Bảy, mà còn trong từng giờ học tập, rèn luyện để xứng đáng với niềm tin của nhân dân.',
+    ],
+    authorLabel: 'Sáng tác của nhóm tác giả — Học viện T07',
+    contentNature: 'original-literary',
+    linkedSourceIds: ['src-sl-20', 'src-pl-2020'],
+  },
+  {
+    id: 'tuybut-nhan-dan',
+    genre: 'tuy-but',
+    genreLabel: 'TÙY BÚT VĂN HỌC',
+    title: 'Bóng dáng người chiến sĩ lực lượng vũ trang trong lòng nhân dân',
+    paragraphs: [
+      'Từ những đội Công an xung phong, tự vệ đỏ ngày đầu dựng nước đến những chiến sĩ bám trụ bản làng, biên giới và giữa lòng đô thị hôm nay, sức mạnh của lực lượng vũ trang luôn bắt nguồn từ sự chở che của nhân dân. Một bát nước chè xanh của người dân vùng địch hậu năm xưa, hay ánh mắt tin cậy của tám người dân được đưa ra khỏi đám cháy phố Quan Hoa, đều gặp nhau ở một chữ: nghĩa tình quân – dân.',
+    ],
+    authorLabel: 'Sáng tác của nhóm tác giả — Học viện T07',
+    contentNature: 'original-literary',
   },
 ];
 
@@ -81,6 +129,7 @@ export const TIMELINE_80_YEARS: TimelineMilestone[] = [
       'Đặt nền móng bảo đảm chế độ cho cán bộ, chiến sĩ Công an xung phong hy sinh hoặc bị thương ngay từ những năm đầu kháng chiến.',
     sourceId: 'src-sl-20',
     verificationStatus: 'verified',
+    contentNature: 'archival-fact',
   },
   {
     id: 'tl-1947-277',
@@ -93,6 +142,7 @@ export const TIMELINE_80_YEARS: TimelineMilestone[] = [
       'Khởi nguồn truyền thống "Uống nước nhớ nguồn" trong toàn lực lượng vũ trang và Công an nhân dân.',
     sourceId: 'src-277-01',
     verificationStatus: 'verified',
+    contentNature: 'archival-fact',
   },
   {
     id: 'tl-1955',
@@ -105,6 +155,7 @@ export const TIMELINE_80_YEARS: TimelineMilestone[] = [
       'Ghi nhận sự hy sinh to lớn của lực lượng An ninh miền Bắc và An ninh miền Nam trong kháng chiến chống Mỹ, cứu nước.',
     sourceId: 'src-277-01',
     verificationStatus: 'verified',
+    contentNature: 'archival-fact',
   },
   {
     id: 'tl-1975-1986',
@@ -117,6 +168,7 @@ export const TIMELINE_80_YEARS: TimelineMilestone[] = [
       'Tổng hợp hồ sơ cán bộ, chiến sĩ Công an nhân dân hy sinh trong chiến tranh giải phóng và chi viện An ninh miền Nam.',
     sourceId: 'src-cand-archive',
     verificationStatus: 'verified',
+    contentNature: 'archival-fact',
   },
   {
     id: 'tl-2020-pl',
@@ -129,6 +181,7 @@ export const TIMELINE_80_YEARS: TimelineMilestone[] = [
       'Cơ sở pháp lý trực tiếp cho công tác thương binh, liệt sĩ trong Công an nhân dân thời kỳ mới.',
     sourceId: 'src-pl-2020',
     verificationStatus: 'verified',
+    contentNature: 'archival-fact',
   },
   {
     id: 'tl-2026-500',
@@ -136,10 +189,11 @@ export const TIMELINE_80_YEARS: TimelineMilestone[] = [
     yearLabel: '15/03/2026 – 27/07/2027',
     title: 'Chiến dịch 500 ngày đêm & Ngân hàng gen ADN liệt sĩ',
     policyOrEventSummary:
-      'Phát động Chiến dịch 500 ngày đêm tìm kiếm, quy tập và xác định danh tính hài cốt liệt sĩ; ban hành Nghị quyết 26/2026/NQ-CP và 50/2026/NQ-CP tháo gỡ cơ chế giám định ADN, thu nhận hàng trăm nghìn mẫu ADN thân nhân đồng bộ Cơ sở dữ liệu quốc gia về dân cư.',
+      'Phát động Chiến dịch 500 ngày đêm tìm kiếm, quy tập và xác định danh tính hài cốt liệt sĩ; thu nhận 300.000+ mẫu ADN thân nhân đồng bộ Cơ sở dữ liệu quốc gia về dân cư.',
     candSignificance:
       'Thể hiện vai trò nòng cốt của Bộ Công an và tri thức công nghệ số trong hành trình gọi tên người trở về nhân dịp 80 năm Ngày 27/7.',
-    sourceId: 'src-500-01',
+    sourceId: 'src-500-02',
     verificationStatus: 'verified',
+    contentNature: 'archival-fact',
   },
 ];
