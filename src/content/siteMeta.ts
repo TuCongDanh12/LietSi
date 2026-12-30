@@ -12,6 +12,7 @@ export const SITE_META = {
   institution: 'Học viện Kỹ thuật và Công nghệ an ninh (T07)',
   editionLabel: 'ẤN PHẨM LƯU TRỮ SỐ TƯƠNG TÁC // HỒ SƠ KÝ ỨC T07',
   anniversaryRange: '27/7/1947 — 27/7/2027',
+  publicUrl: 'https://github.com/TuCongDanh12/LietSi',
   authors: [
     {
       name: '[ĐIỀN HỌ TÊN THÀNH VIÊN 1]',

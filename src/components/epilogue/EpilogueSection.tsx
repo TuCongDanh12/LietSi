@@ -39,16 +39,32 @@ export const EpilogueSection: React.FC = () => {
           </span>
         </div>
 
-        {/* Nút xuất bản in PDF */}
+        {/* Nút xuất bản in PDF & lối vào Sách chuyên khảo / Kho hồ sơ */}
         <div className="mb-16">
-          <button
-            type="button"
-            onClick={handlePrint}
-            className="inline-flex items-center gap-2.5 px-5 py-3 border border-[var(--ink-primary)] bg-[var(--bg-paper-elevated)] hover:bg-[var(--ink-primary)] hover:text-[var(--bg-paper)] transition-colors ui-label text-xs uppercase tracking-wider cursor-pointer"
-          >
-            <Printer size={15} strokeWidth={1.25} />
-            <span>{EPILOGUE_DATA.printButtonLabel}</span>
-          </button>
+          <div className="flex flex-wrap items-center gap-3">
+            <button
+              type="button"
+              onClick={handlePrint}
+              className="inline-flex items-center gap-2.5 px-5 py-3 border border-[var(--ink-primary)] bg-[var(--bg-paper-elevated)] hover:bg-[var(--ink-primary)] hover:text-[var(--bg-paper)] transition-colors ui-label text-xs uppercase tracking-wider cursor-pointer"
+            >
+              <Printer size={15} strokeWidth={1.25} />
+              <span>{EPILOGUE_DATA.printButtonLabel}</span>
+            </button>
+
+            <a
+              href="#/print-book"
+              className="inline-flex items-center gap-2 px-4 py-3 border border-[var(--accent-vermilion)] text-[var(--accent-vermilion)] hover:bg-[var(--accent-vermilion)] hover:text-white transition-colors ui-label text-xs uppercase tracking-wider"
+            >
+              Bản sách chuyên khảo A4 (200 trang)
+            </a>
+
+            <a
+              href="#/vault"
+              className="inline-flex items-center gap-2 px-4 py-3 border border-[var(--rule-paper)] text-[var(--ink-primary)] hover:border-[var(--ink-primary)] transition-colors ui-label text-xs uppercase tracking-wider"
+            >
+              Kho Hồ sơ Mở rộng
+            </a>
+          </div>
           <p className="font-ui text-xs text-[var(--ink-muted)] mt-2 mb-0">
             Tự động chuyển sang bố cục sách khổ A4 nền trắng chữ đen khi in hoặc lưu PDF.
           </p>

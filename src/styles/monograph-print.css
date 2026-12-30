@@ -1,0 +1,102 @@
+/* Quy chuẩn dàn trang chuyên khảo A4 (#/print-book) */
+
+@page {
+  size: A4 portrait;
+  margin: 22mm 20mm 22mm 20mm;
+  @top-center {
+    content: "NHỮNG DÒNG TÊN KHÔNG KHUẤT — CHUYÊN KHẢO KỶ NIỆM 80 NĂM NGÀY THƯƠNG BINH - LIỆT SĨ";
+    font-family: "IBM Plex Mono", monospace;
+    font-size: 7.5pt;
+    letter-spacing: 0.08em;
+    color: #5a564f;
+  }
+  @bottom-right {
+    content: "Trang " counter(page);
+    font-family: "IBM Plex Mono", monospace;
+    font-size: 8.5pt;
+    color: #1a1918;
+  }
+}
+
+@page :left {
+  margin-left: 20mm;
+  margin-right: 26mm;
+}
+
+@page :right {
+  margin-left: 26mm;
+  margin-right: 20mm;
+}
+
+@page :first {
+  margin: 0;
+  @top-center {
+    content: none;
+  }
+  @bottom-right {
+    content: none;
+  }
+}
+
+.monograph-book-body {
+  font-family: "Source Serif 4", Georgia, serif;
+  font-size: 10.8pt;
+  line-height: 1.68;
+  color: #111111;
+  text-align: justify;
+  hyphens: none;
+}
+
+.monograph-book-body h1,
+.monograph-book-body h2,
+.monograph-book-body h3,
+.monograph-book-body h4 {
+  break-after: avoid;
+  page-break-after: avoid;
+}
+
+.monograph-avoid-break {
+  break-inside: avoid;
+  page-break-inside: avoid;
+}
+
+.monograph-page-break {
+  break-before: page;
+  page-break-before: always;
+}
+
+/* Mô phỏng tờ giấy A4 trên bàn làm việc khi xem trước trên màn hình */
+@media screen {
+  .monograph-screen-desk {
+    background: #E5E1D8;
+    min-height: 100vh;
+    padding: 24px 16px 64px;
+  }
+
+  .monograph-sheet {
+    width: 210mm;
+    max-width: 100%;
+    min-height: 297mm;
+    margin: 0 auto 24px;
+    padding: 22mm 20mm;
+    background: #FFFFFF;
+    border: 1px solid rgba(26, 25, 24, 0.18);
+    box-shadow: 0 4px 18px rgba(26, 25, 24, 0.08);
+  }
+}
+
+@media print {
+  .monograph-screen-desk {
+    background: #FFFFFF !important;
+    padding: 0 !important;
+  }
+
+  .monograph-sheet {
+    width: auto !important;
+    min-height: auto !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    border: none !important;
+    box-shadow: none !important;
+  }
+}

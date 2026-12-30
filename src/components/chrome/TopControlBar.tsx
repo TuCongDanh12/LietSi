@@ -33,16 +33,31 @@ export const TopControlBar: React.FC<TopControlBarProps> = ({
       }}
     >
       <div className="editorial-container h-full flex items-center justify-between gap-3">
-        {/* Trái: Nút Mục lục */}
-        <button
-          type="button"
-          onClick={onToggleDrawer}
-          className="flex items-center gap-2 ui-label text-[var(--surface-ink)] hover:text-[var(--accent-brass)] transition-colors cursor-pointer"
-          aria-label="Mở mục lục chương"
-        >
-          <Menu size={16} strokeWidth={1.25} />
-          <span className="tracking-wider uppercase text-xs">Mục lục</span>
-        </button>
+        {/* Trái: Nút Mục lục & lối vào Kho hồ sơ / Sách in */}
+        <div className="flex items-center gap-3">
+          <button
+            type="button"
+            onClick={onToggleDrawer}
+            className="flex items-center gap-2 ui-label text-[var(--surface-ink)] hover:text-[var(--accent-brass)] transition-colors cursor-pointer"
+            aria-label="Mở mục lục chương"
+          >
+            <Menu size={16} strokeWidth={1.25} />
+            <span className="tracking-wider uppercase text-xs">Mục lục</span>
+          </button>
+
+          <a
+            href="#/vault"
+            className="hidden lg:inline-block meta-label text-[10px] text-[var(--surface-ink-secondary)] hover:text-[var(--accent-brass)] transition-colors border-l border-[var(--surface-rule)] pl-3"
+          >
+            KHO HỒ SƠ
+          </a>
+          <a
+            href="#/print-book"
+            className="hidden lg:inline-block meta-label text-[10px] text-[var(--surface-ink-secondary)] hover:text-[var(--accent-brass)] transition-colors"
+          >
+            SÁCH IN A4
+          </a>
+        </div>
 
         {/* Giữa: Mã phân đoạn hiện tại */}
         <div className="hidden sm:block meta-label text-[var(--surface-ink-secondary)] truncate max-w-[42vw]">

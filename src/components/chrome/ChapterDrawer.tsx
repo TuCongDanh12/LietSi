@@ -90,6 +90,25 @@ export const ChapterDrawer: React.FC<ChapterDrawerProps> = ({
               );
             })}
           </nav>
+          <div className="mt-6 pt-5 border-t border-[var(--rule-paper)] space-y-2">
+            <p className="meta-label text-[10px] text-[var(--ink-muted)] m-0">
+              TRUY CẬP CHUYÊN SÂU
+            </p>
+            <a
+              href="#/vault"
+              onClick={onClose}
+              className="block px-3 py-2 border border-[var(--rule-paper)] bg-[var(--bg-paper-elevated)] hover:border-[var(--accent-vermilion)] ui-label text-xs text-[var(--ink-primary)]"
+            >
+              KHO HỒ SƠ MỞ RỘNG (6 PHẦN)
+            </a>
+            <a
+              href="#/print-book"
+              onClick={onClose}
+              className="block px-3 py-2 border border-[var(--rule-paper)] bg-[var(--bg-paper-elevated)] hover:border-[var(--accent-vermilion)] ui-label text-xs text-[var(--ink-primary)]"
+            >
+              BẢN SÁCH CHUYÊN KHẢO A4 (~200 TRANG)
+            </a>
+          </div>
         </div>
 
         <div className="pt-6 mt-8 border-t border-[var(--rule-paper)]">
