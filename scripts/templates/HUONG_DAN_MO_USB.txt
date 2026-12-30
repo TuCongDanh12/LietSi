@@ -1,0 +1,15 @@
+HƯỚNG DẪN MỞ TÁC PHẨM TỪ USB (CHẠY OFFLINE 100%)
+================================================
+
+1. Trên máy tính Windows 10 / 11:
+   - Nhấp đúp chuột vào tệp: Chay_Tac_Pham.bat
+   - Trình duyệt mặc định sẽ tự động mở tác phẩm tại địa chỉ http://localhost:8727/
+   - Lưu ý: Giữ cửa sổ dòng lệnh đen mở trong suốt quá trình xem tác phẩm.
+
+2. Trên máy tính macOS / Linux:
+   - Mở Terminal tại thư mục USB và chạy: bash Chay_Tac_Pham.sh
+
+3. Lưu ý kỹ thuật:
+   - Không mở trực tiếp tệp app/index.html bằng cách nhấp đúp (giao thức file://)
+     vì trình duyệt hiện đại chặn ES Modules và WebGL khi không chạy qua HTTP.
+   - Tác phẩm hoạt động hoàn toàn độc lập, không cần kết nối Internet.

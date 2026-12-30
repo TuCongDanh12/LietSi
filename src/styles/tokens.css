@@ -1,0 +1,59 @@
+:root {
+  /* Bề mặt sáng — Giấy hồ sơ lưu trữ (Chương 1, Phần kết, Chế độ in) */
+  --bg-paper: #F4F1EA;
+  --bg-paper-elevated: #ECE7DC;
+  --ink-primary: #1A1918;
+  --ink-secondary: #4A4742;
+  --ink-muted: #767168;
+  --rule-paper: rgba(26, 25, 24, 0.16);
+
+  /* Bề mặt tối — Than chì trang nghiêm (Mở đầu, Chương 2, Chương 3 3D) */
+  --bg-charcoal: #141413;
+  --bg-charcoal-elevated: #1D1C1A;
+  --ink-on-dark: #EAE6DF;
+  --ink-on-dark-muted: #9E988E;
+  --rule-dark: rgba(234, 230, 223, 0.16);
+
+  /* Màu nhấn duy nhất — Sử dụng cực kỳ tiết chế */
+  --accent-vermilion: #8B2626;
+  --accent-brass: #C59B5F;
+  --accent-brass-soft: rgba(197, 155, 95, 0.25);
+
+  /* Nhịp điệu & Bố cục */
+  --measure-prose: 660px;
+  --container-max: 1280px;
+  --hairline: 1px;
+  --radius-none: 0px;
+  --radius-subtle: 2px;
+
+  /* Theme động theo chương (mặc định charcoal cho Mở đầu) */
+  --surface-bg: var(--bg-charcoal);
+  --surface-elevated: var(--bg-charcoal-elevated);
+  --surface-ink: var(--ink-on-dark);
+  --surface-ink-secondary: var(--ink-on-dark-muted);
+  --surface-rule: var(--rule-dark);
+}
+
+[data-theme='paper'] {
+  --surface-bg: var(--bg-paper);
+  --surface-elevated: var(--bg-paper-elevated);
+  --surface-ink: var(--ink-primary);
+  --surface-ink-secondary: var(--ink-secondary);
+  --surface-rule: var(--rule-paper);
+}
+
+[data-theme='paper-elevated'] {
+  --surface-bg: var(--bg-paper-elevated);
+  --surface-elevated: var(--bg-paper);
+  --surface-ink: var(--ink-primary);
+  --surface-ink-secondary: var(--ink-secondary);
+  --surface-rule: var(--rule-paper);
+}
+
+[data-theme='charcoal'] {
+  --surface-bg: var(--bg-charcoal);
+  --surface-elevated: var(--bg-charcoal-elevated);
+  --surface-ink: var(--ink-on-dark);
+  --surface-ink-secondary: var(--ink-on-dark-muted);
+  --surface-rule: var(--rule-dark);
+}

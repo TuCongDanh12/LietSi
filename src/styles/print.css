@@ -1,0 +1,57 @@
+@media print {
+  @page {
+    size: A4 portrait;
+    margin: 20mm 18mm 22mm 18mm;
+  }
+
+  html,
+  body {
+    background: #FFFFFF !important;
+    color: #1A1918 !important;
+    font-size: 11pt !important;
+    line-height: 1.6 !important;
+  }
+
+  /* Ẩn toàn bộ giao diện web tương tác */
+  .no-print,
+  .web-interactive-root {
+    display: none !important;
+  }
+
+  /* Hiển thị bố cục sách in A4 */
+  .print-only-book {
+    display: block !important;
+    background: #FFFFFF !important;
+    color: #1A1918 !important;
+  }
+
+  .print-page-break {
+    page-break-before: always;
+    break-before: page;
+  }
+
+  .print-avoid-break {
+    page-break-inside: avoid;
+    break-inside: avoid;
+  }
+
+  .print-cover {
+    min-height: 245mm;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    border: 1px solid #1A1918;
+    padding: 18mm;
+  }
+
+  .print-rule {
+    border-top: 1px solid #1A1918;
+    margin: 6mm 0;
+  }
+
+  .print-caption {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 8.5pt;
+    color: #4A4742;
+  }
+}
