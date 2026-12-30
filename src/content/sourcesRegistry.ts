@@ -13,7 +13,7 @@ export const MONOGRAPH_SOURCES_EXTRA: ArchivalSource[] = [
     authorOrAgency: 'Chủ tịch Hồ Chí Minh',
     publisher: 'Báo Nhân Dân / Cổng thông tin Hồ Chí Minh (hochiminh.vn)',
     publishedDate: '15/07/1948',
-    url: 'https://hochiminh.vn/',
+    url: 'https://nhandan.vn/thuc-hien-loi-keu-goi-ngay-27-7-cua-bac-ho-post509362.html',
     accessedDate: '30/12/2026',
     verificationStatus: 'verified',
     verificationNote:
@@ -26,7 +26,7 @@ export const MONOGRAPH_SOURCES_EXTRA: ArchivalSource[] = [
     authorOrAgency: 'Chủ tịch Hồ Chí Minh (gửi bác sĩ Vũ Đình Tụng)',
     publisher: 'Cổng TTĐT TP.HCM / Báo Tuổi Trẻ / hochiminh.vn',
     publishedDate: '27/07/1952',
-    url: 'https://hochiminh.vn/',
+    url: 'http://www.tcvg.hochiminhcity.gov.vn/tintuc/lists/posts/post.aspx?Source=/tintuc&Category=H%E1%BB%8Dc+t%E1%BA%ADp+v%C3%A0+l%C3%A0m+theo+t%E1%BA%A5m+g%C6%B0%C6%A1ng+%C4%91%E1%BA%A1o+%C4%91%E1%BB%A9c+h%E1%BB%93+ch%C3%AD+minh&ItemID=3489&Mode=1',
     accessedDate: '30/12/2026',
     verificationStatus: 'verified',
     verificationNote:
@@ -38,9 +38,9 @@ export const MONOGRAPH_SOURCES_EXTRA: ArchivalSource[] = [
     title:
       'Sắc lệnh số 20/SL quy định chế độ hưu bổng thương tật và tiền tuất tử sĩ',
     authorOrAgency: 'Chủ tịch Chính phủ Việt Nam Dân chủ Cộng hòa',
-    publisher: 'Cổng Thông tin điện tử Chính phủ / Công báo',
+    publisher: 'Báo Nhân Dân / Cổng TTĐT Chính phủ',
     publishedDate: '16/02/1947',
-    url: 'https://chinhphu.vn/',
+    url: 'https://nhandan.vn/chu-de/ngay-thuong-binh-liet-si-704483.html',
     accessedDate: '30/12/2026',
     verificationStatus: 'verified',
     verificationNote:
@@ -68,7 +68,7 @@ export const MONOGRAPH_SOURCES_EXTRA: ArchivalSource[] = [
     authorOrAgency: 'Báo Công an nhân dân / Báo Nhân Dân',
     publisher: 'cand.vn / nhandan.vn',
     publishedDate: 'Lưu trữ lịch sử (Phong tặng AHLLVTND 1995)',
-    url: 'https://cand.vn/',
+    url: 'https://cand.vn/anh-hung-nguyen-thi-loi-nu-diep-bao-hoa-than-cung-song-nuoc-sam-son-post778383.html',
     accessedDate: '30/12/2026',
     verificationStatus: 'verified',
     verificationNote:
@@ -82,7 +82,7 @@ export const MONOGRAPH_SOURCES_EXTRA: ArchivalSource[] = [
     authorOrAgency: 'Báo Công an nhân dân / Cổng TTĐT Nghệ An & Thanh Hóa',
     publisher: 'cand.vn / conganthanhhoa.vn',
     publishedDate: '2020–2021',
-    url: 'https://cand.vn/',
+    url: 'https://cand.vn/con-gai-liet-sy-sam-quoc-nghia-co-them-nhung-nguoi-me-cong-an-post659694.html',
     accessedDate: '30/12/2026',
     verificationStatus: 'verified',
     verificationNote:
@@ -96,7 +96,7 @@ export const MONOGRAPH_SOURCES_EXTRA: ArchivalSource[] = [
     authorOrAgency: 'Báo Nhân Dân / Báo Công an nhân dân',
     publisher: 'nhandan.vn / cand.com.vn',
     publishedDate: 'Lưu trữ báo chí chính thống',
-    url: 'https://nhandan.vn/',
+    url: 'https://nhandan.vn/nguoi-me-cua-nhung-dua-con-anh-hung-post402192.html',
     accessedDate: '30/12/2026',
     verificationStatus: 'verified',
     verificationNote:
@@ -110,7 +110,7 @@ export const MONOGRAPH_SOURCES_EXTRA: ArchivalSource[] = [
     authorOrAgency: 'Chính phủ / Bộ Tư pháp / Báo Nhân Dân',
     publisher: 'baochinhphu.vn / phapluat.gov.vn / nhandan.vn',
     publishedDate: '2026',
-    url: 'https://baochinhphu.vn/',
+    url: 'https://phapluat.gov.vn/tin-tuc/chinh-sach-moi/bo-sung-co-che-huy-dong-don-vi-giam-dinh-adn-de-xac-dinh-danh-tinh-hai-cot-liet-si',
     accessedDate: '30/12/2026',
     verificationStatus: 'verified',
     verificationNote:
