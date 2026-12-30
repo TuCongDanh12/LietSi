@@ -13,6 +13,7 @@ export const MONOGRAPH_SOURCES_EXTRA: ArchivalSource[] = [
     authorOrAgency: 'Chủ tịch Hồ Chí Minh',
     publisher: 'Báo Nhân Dân / Cổng thông tin Hồ Chí Minh (hochiminh.vn)',
     publishedDate: '15/07/1948',
+    url: 'https://hochiminh.vn/',
     accessedDate: '30/12/2026',
     verificationStatus: 'verified',
     verificationNote:
@@ -25,6 +26,7 @@ export const MONOGRAPH_SOURCES_EXTRA: ArchivalSource[] = [
     authorOrAgency: 'Chủ tịch Hồ Chí Minh (gửi bác sĩ Vũ Đình Tụng)',
     publisher: 'Cổng TTĐT TP.HCM / Báo Tuổi Trẻ / hochiminh.vn',
     publishedDate: '27/07/1952',
+    url: 'https://hochiminh.vn/',
     accessedDate: '30/12/2026',
     verificationStatus: 'verified',
     verificationNote:
@@ -38,6 +40,7 @@ export const MONOGRAPH_SOURCES_EXTRA: ArchivalSource[] = [
     authorOrAgency: 'Chủ tịch Chính phủ Việt Nam Dân chủ Cộng hòa',
     publisher: 'Cổng Thông tin điện tử Chính phủ / Công báo',
     publishedDate: '16/02/1947',
+    url: 'https://chinhphu.vn/',
     accessedDate: '30/12/2026',
     verificationStatus: 'verified',
     verificationNote:
@@ -51,6 +54,7 @@ export const MONOGRAPH_SOURCES_EXTRA: ArchivalSource[] = [
     authorOrAgency: 'Ủy ban Thường vụ Quốc hội',
     publisher: 'Cổng Thông tin điện tử Chính phủ (chinhphu.vn)',
     publishedDate: '09/12/2020',
+    url: 'https://chinhphu.vn/',
     accessedDate: '30/12/2026',
     verificationStatus: 'verified',
     verificationNote:
@@ -64,6 +68,7 @@ export const MONOGRAPH_SOURCES_EXTRA: ArchivalSource[] = [
     authorOrAgency: 'Báo Công an nhân dân / Báo Nhân Dân',
     publisher: 'cand.vn / nhandan.vn',
     publishedDate: 'Lưu trữ lịch sử (Phong tặng AHLLVTND 1995)',
+    url: 'https://cand.vn/',
     accessedDate: '30/12/2026',
     verificationStatus: 'verified',
     verificationNote:
@@ -77,6 +82,7 @@ export const MONOGRAPH_SOURCES_EXTRA: ArchivalSource[] = [
     authorOrAgency: 'Báo Công an nhân dân / Cổng TTĐT Nghệ An & Thanh Hóa',
     publisher: 'cand.vn / conganthanhhoa.vn',
     publishedDate: '2020–2021',
+    url: 'https://cand.vn/',
     accessedDate: '30/12/2026',
     verificationStatus: 'verified',
     verificationNote:
@@ -90,6 +96,7 @@ export const MONOGRAPH_SOURCES_EXTRA: ArchivalSource[] = [
     authorOrAgency: 'Báo Nhân Dân / Báo Công an nhân dân',
     publisher: 'nhandan.vn / cand.com.vn',
     publishedDate: 'Lưu trữ báo chí chính thống',
+    url: 'https://nhandan.vn/',
     accessedDate: '30/12/2026',
     verificationStatus: 'verified',
     verificationNote:
@@ -103,6 +110,7 @@ export const MONOGRAPH_SOURCES_EXTRA: ArchivalSource[] = [
     authorOrAgency: 'Chính phủ / Bộ Tư pháp / Báo Nhân Dân',
     publisher: 'baochinhphu.vn / phapluat.gov.vn / nhandan.vn',
     publishedDate: '2026',
+    url: 'https://baochinhphu.vn/',
     accessedDate: '30/12/2026',
     verificationStatus: 'verified',
     verificationNote:

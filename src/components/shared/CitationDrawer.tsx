@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { ChevronDown, ChevronUp, FileText } from 'lucide-react';
+import { ChevronDown, ChevronUp, FileText, ExternalLink } from 'lucide-react';
 import type { ArchivalSource } from '../../types/content';
 
 interface CitationDrawerProps {
@@ -61,6 +61,17 @@ export const CitationDrawer: React.FC<CitationDrawerProps> = ({
               <p className="font-ui text-xs text-[var(--surface-ink-secondary)] mt-1 mb-0 italic">
                 Đối chiếu ({src.verificationStatus.toUpperCase()}): {src.verificationNote}
               </p>
+              {src.url && (
+                <a
+                  href={src.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1 mt-1.5 font-mono-archival text-[11px] text-[var(--accent-vermilion)] underline underline-offset-2 break-all hover:opacity-80"
+                >
+                  <span>{src.url}</span>
+                  <ExternalLink size={11} strokeWidth={1.25} className="shrink-0" />
+                </a>
+              )}
             </div>
           ))}
         </div>

@@ -1,7 +1,7 @@
 import React, { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { ExternalLink, Copy, Check, ShieldCheck, Clock, X } from 'lucide-react';
-import { ARCHIVAL_SOURCES } from '../../content/siteMeta';
+import { ALL_ARCHIVAL_SOURCES } from '../../content/sourcesRegistry';
 
 interface InlineCitationBadgeProps {
   sourceId: string;
@@ -22,7 +22,7 @@ export const InlineCitationBadge: React.FC<InlineCitationBadgeProps> = ({
   const buttonRef = useRef<HTMLButtonElement | null>(null);
   const popoverRef = useRef<HTMLDivElement | null>(null);
 
-  const source = ARCHIVAL_SOURCES.find((s) => s.id === sourceId);
+  const source = ALL_ARCHIVAL_SOURCES.find((s) => s.id === sourceId);
 
   useLayoutEffect(() => {
     if (!open || !buttonRef.current) return;
@@ -183,9 +183,14 @@ export const InlineCitationBadge: React.FC<InlineCitationBadgeProps> = ({
 
             {source.url && (
               <div className="mt-3 pt-2 border-t border-[var(--rule-paper)] flex items-center justify-between gap-2">
-                <span className="font-mono-archival text-[10px] text-[var(--ink-muted)] truncate">
+                <a
+                  href={source.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="font-mono-archival text-[10px] text-[var(--accent-vermilion)] underline underline-offset-2 truncate hover:opacity-80"
+                >
                   {source.url}
-                </span>
+                </a>
                 <div className="flex items-center gap-1 shrink-0">
                   <button
                     type="button"
@@ -203,10 +208,11 @@ export const InlineCitationBadge: React.FC<InlineCitationBadgeProps> = ({
                     href={source.url}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="p-1 border border-[var(--rule-paper)] hover:border-[var(--ink-primary)] text-[var(--ink-primary)]"
+                    className="inline-flex items-center gap-1 px-1.5 py-0.5 border border-[var(--accent-vermilion)] text-[var(--accent-vermilion)] hover:bg-[var(--accent-vermilion)] hover:text-white meta-label text-[9px]"
                     aria-label="Mở liên kết nguồn trong tab mới"
                   >
-                    <ExternalLink size={12} strokeWidth={1.25} />
+                    <span>Mở</span>
+                    <ExternalLink size={10} strokeWidth={1.25} />
                   </a>
                 </div>
               </div>

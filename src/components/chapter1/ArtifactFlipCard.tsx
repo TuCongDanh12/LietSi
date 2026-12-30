@@ -1,5 +1,5 @@
 import React from 'react';
-import { ARCHIVAL_SOURCES } from '../../content/siteMeta';
+import { ALL_ARCHIVAL_SOURCES } from '../../content/sourcesRegistry';
 import type { ArtifactItem } from '../../types/content';
 import { InlineCitationBadge } from '../shared/InlineCitationBadge';
 
@@ -19,7 +19,7 @@ export const ArtifactFlipCard: React.FC<ArtifactFlipCardProps> = ({
   artifact,
   archiveCode,
 }) => {
-  const source = ARCHIVAL_SOURCES.find((s) => s.id === artifact.sourceId);
+  const source = ALL_ARCHIVAL_SOURCES.find((s) => s.id === artifact.sourceId);
 
   return (
     <div style={{ perspective: '1200px' }}>

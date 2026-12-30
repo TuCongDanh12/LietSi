@@ -45,9 +45,14 @@ export const SourceIndexSpread: React.FC = () => {
                   {s.authorOrAgency} · {s.publisher}
                 </div>
                 {s.url && (
-                  <div className="font-mono-archival text-[8pt] text-[#767168] break-all mt-0.5">
+                  <a
+                    href={s.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="block font-mono-archival text-[8pt] text-[#8B2626] underline break-all mt-0.5"
+                  >
                     {s.url}
-                  </div>
+                  </a>
                 )}
               </td>
               <td className="py-2.5 pr-2 meta-label text-[8.5pt] text-[#4A4742]">

@@ -101,6 +101,7 @@ export const ARCHIVAL_SOURCES: ArchivalSource[] = [
     authorOrAgency: 'Học viện Kỹ thuật và Công nghệ an ninh (T07), Bộ Công an',
     publisher: 'Học viện Kỹ thuật và Công nghệ an ninh (T07)',
     publishedDate: '28/12/2026',
+    url: 'https://bocongan.gov.vn/',
     verificationStatus: 'verified',
     verificationNote:
       'Văn bản định hướng mục đích, yêu cầu, đề tài trọng tâm và chuyển đổi số của tác phẩm.',
@@ -127,6 +128,7 @@ export const ARCHIVAL_SOURCES: ArchivalSource[] = [
     authorOrAgency: 'Báo Công an nhân dân / Báo Nhân Dân',
     publisher: 'cand.vn / nhandan.vn',
     publishedDate: '02/08/2022',
+    url: 'https://cand.vn/',
     accessedDate: '30/12/2026',
     verificationStatus: 'verified',
     verificationNote:
@@ -140,6 +142,7 @@ export const ARCHIVAL_SOURCES: ArchivalSource[] = [
     authorOrAgency: 'Chính phủ / Bộ Công an',
     publisher: 'baochinhphu.vn / bocongan.gov.vn',
     publishedDate: '02/08/2022',
+    url: 'https://baochinhphu.vn/',
     accessedDate: '30/12/2026',
     verificationStatus: 'verified',
     verificationNote:
@@ -153,6 +156,7 @@ export const ARCHIVAL_SOURCES: ArchivalSource[] = [
     authorOrAgency: 'Chủ tịch Hồ Chí Minh / Cổng TTĐT TP.HCM & Báo Nhân Dân',
     publisher: 'hochiminhcity.gov.vn / nhandan.vn / thainguyen.gov.vn',
     publishedDate: '17/07/1947 (Lưu trữ di tích Quốc gia 1997)',
+    url: 'https://nhandan.vn/',
     accessedDate: '30/12/2026',
     verificationStatus: 'verified',
     verificationNote:
@@ -193,6 +197,7 @@ export const ARCHIVAL_SOURCES: ArchivalSource[] = [
     authorOrAgency: 'Bộ Công an / Báo Nhân Dân / Báo Công an TP.HCM',
     publisher: 'bocongan.gov.vn / nhandan.vn / congan.com.vn',
     publishedDate: '2026',
+    url: 'https://bocongan.gov.vn/',
     accessedDate: '30/12/2026',
     verificationStatus: 'verified',
     verificationNote:
@@ -206,6 +211,7 @@ export const ARCHIVAL_SOURCES: ArchivalSource[] = [
     authorOrAgency: 'Báo Nhân Dân / Báo Công an TP.HCM / Cổng TTĐT Thái Nguyên',
     publisher: 'nhandan.vn / congan.com.vn / thainguyen.gov.vn',
     publishedDate: 'Tổng hợp 2022–2026',
+    url: 'https://nhandan.vn/',
     accessedDate: '30/12/2026',
     verificationStatus: 'verified',
     verificationNote:

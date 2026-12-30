@@ -1,7 +1,8 @@
 import React from 'react';
-import { Printer } from 'lucide-react';
+import { Printer, ExternalLink } from 'lucide-react';
 import { EPILOGUE_DATA } from '../../content/epilogue';
-import { ARCHIVAL_SOURCES, SITE_META } from '../../content/siteMeta';
+import { SITE_META } from '../../content/siteMeta';
+import { ALL_ARCHIVAL_SOURCES } from '../../content/sourcesRegistry';
 import { SectionMarker } from '../shared/SectionMarker';
 
 export const EpilogueSection: React.FC = () => {
@@ -97,19 +98,41 @@ export const EpilogueSection: React.FC = () => {
                 </tr>
               </thead>
               <tbody>
-                {ARCHIVAL_SOURCES.map((src) => (
+                {ALL_ARCHIVAL_SOURCES.map((src) => (
                   <tr
                     key={src.id}
                     className="border-b last:border-b-0 border-[var(--rule-paper)] align-top"
                   >
                     <td className="p-3 meta-label text-xs text-[var(--accent-vermilion)] whitespace-nowrap">
-                      {src.archiveCode}
+                      {src.url ? (
+                        <a
+                          href={src.url}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="inline-flex items-center gap-1 underline underline-offset-2 hover:opacity-80"
+                        >
+                          <span>{src.archiveCode}</span>
+                          <ExternalLink size={11} strokeWidth={1.25} />
+                        </a>
+                      ) : (
+                        src.archiveCode
+                      )}
                     </td>
                     <td className="p-3 font-prose text-sm text-[var(--ink-primary)]">
                       {src.title}
                       <div className="meta-label text-[10px] text-[var(--ink-muted)] mt-1">
                         {src.publishedDate}
                       </div>
+                      {src.url && (
+                        <a
+                          href={src.url}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="inline-block font-mono-archival text-[10px] text-[var(--accent-vermilion)] underline underline-offset-2 break-all mt-1"
+                        >
+                          {src.url}
+                        </a>
+                      )}
                     </td>
                     <td className="p-3 font-ui text-xs text-[var(--ink-secondary)]">
                       {src.authorOrAgency} ({src.publisher})
